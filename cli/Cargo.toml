@@ -1,0 +1,33 @@
+[package]
+name = "openui-fframes-cli"
+description = "Renders a video from an OpenUI Lang script, and speaks OpenUI Lang (prompt, parse, stream, merge) for any host."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+openui-lang.workspace = true
+openui-fframes.workspace = true
+fframes = { workspace = true, features = ["compile-time-svgtree", "cli"] }
+fframes_skia_renderer = { version = "=1.4.4", features = ["metal"] }
+fframes_native_player = { version = "=1.4.4", default-features = false, features = ["metal", "audio"] }
+serde.workspace = true
+serde_json.workspace = true
+# Frames of the studio's live preview are sent as JPEG.
+jpeg-encoder = "0.6"
+
+[target.'cfg(not(windows))'.dependencies]
+fframes = { workspace = true, features = ["h264", "libav-agree-gpl"] }
+
+[target.'cfg(all(any(target_os = "macos", target_os = "linux"), not(target_feature = "crt-static")))'.dependencies]
+fframes-dylib = { version = "=1.4.4", optional = true }
+
+[features]
+default = ["dynamic-linking"]
+dynamic-linking = ["dep:fframes-dylib"]
+
+[[bin]]
+name = "openui-fframes"
+path = "src/main.rs"

@@ -12,4 +12,6 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       # Release mode: the deep-nesting robustness case needs optimized stack frames.
-      - run: cargo test --release
+      # The language crate runs anywhere; the fframes backend needs macOS with Metal and is
+      # built locally.
+      - run: cargo test --release -p openui-lang

@@ -1,0 +1,15 @@
+[package]
+name = "openui-fframes"
+description = "An OpenUI component library for video, drawn with fframes."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+openui-lang.workspace = true
+fframes = { workspace = true, features = ["compile-time-svgtree", "captions", "lottie", "3d", "wgpu"] }
+serde.workspace = true
+serde_json.workspace = true
+# The custom GPU layer waits for its own device.
+pollster = "1"

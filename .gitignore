@@ -1,3 +1,6 @@
 /target
 node_modules/
 .DS_Store
+/frames/
+*.mp4
+!/examples/assets/*.mp4

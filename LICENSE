@@ -20,5 +20,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This crate is a port of @openuidev/lang-core (https://github.com/thesysdev/openui),
-which is MIT licensed. The files in tests/fixtures hold output of that package.
+crates/openui-lang is a port of @openuidev/lang-core (https://github.com/thesysdev/openui),
+which is MIT licensed. The files in crates/openui-lang/tests/fixtures hold output of that package.
