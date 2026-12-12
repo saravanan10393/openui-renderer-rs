@@ -289,7 +289,7 @@ compare with:
 - **Expansion limit.** A statement used twice appears twice in the tree. Chains where
   each statement uses the next one twice double at every link; the reference shares the
   objects (and never finishes if an unresolved reference defeats its cache). Here one
-  parse may expand about four million nodes, and references past that are `null`.
+  parse may expand about 250,000 nodes, and references past that are `null`.
 - **`OpenUIError` key order.** The reference builds these objects in several places with
   different key orders. `OpenUIError` serialises runtime errors and parser errors in the
   orders the reference uses for them; the orders of query and mutation errors, which this

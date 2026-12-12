@@ -21,7 +21,7 @@ const MAX_MATERIALIZE_DEPTH: usize = MAX_DEPTH + 56;
 /// statements that each use the next one twice doubles in size at every link. The
 /// reference shares the objects instead and fails later (or never returns); here the
 /// references past the budget are `null`.
-const EXPANSION_BUDGET: usize = 4_000_000;
+const EXPANSION_BUDGET: usize = 250_000;
 
 fn value_weight(value: &Value) -> usize {
     match value {
