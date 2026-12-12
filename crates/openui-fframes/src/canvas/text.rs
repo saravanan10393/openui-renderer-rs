@@ -1,5 +1,4 @@
 //! Text: its style, one drawn line, and the number formatter counters use.
-use super::context::Cx;
 use super::paint::Paint;
 use super::props::{num, string};
 use super::svg::{at, el, text_node};
@@ -51,8 +50,7 @@ impl TextStyle {
         FontQuery { family: &self.family, size: self.size as usize, weight: self.weight, ..Default::default() }
     }
 
-    pub(super) fn line<'a>(&self, cx: &mut Cx<'_, 'a, '_>, fill: &str, y: f32, text: String) -> Node<'a> {
-        let _ = cx;
+    pub(super) fn line<'a>(&self, fill: &str, y: f32, text: String) -> Node<'a> {
         el(
             "text",
             vec![

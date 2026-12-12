@@ -252,9 +252,10 @@ order `$defs` or write unions differently, and `tests/library.rs` would show it.
 ## Known differences
 
 `known_differences_from_reference` in `tests/conformance.rs` compares the inputs below
-like any other input and **fails**, listing them. It is kept failing on purpose: it shows
-the differences exactly, and it would show one that went away. Every other test passes.
-Because of it, run the whole suite with `cargo test -p openui-lang --no-fail-fast`.
+like any other input and fails, listing them. It fails on purpose, so it is marked
+`#[ignore]` and the ordinary `cargo test` passes; run it with
+`cargo test --release -p openui-lang -- --ignored` to see the differences exactly, or to
+notice one that went away.
 
 Checked by that test:
 

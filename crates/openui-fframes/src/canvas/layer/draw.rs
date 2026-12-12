@@ -231,7 +231,7 @@ impl Layer {
                     let shown: String = line.chars().take(budget).collect();
                     budget = budget.saturating_sub(line.chars().count());
                     if !shown.is_empty() {
-                        nodes.push(style.line(cx, &fill, style.y + style.size * line_height * i as f32, shown));
+                        nodes.push(style.line(&fill, style.y + style.size * line_height * i as f32, shown));
                     }
                 }
                 nodes
@@ -239,7 +239,7 @@ impl Layer {
             Kind::Counter { from, to, tween, decimals, prefix, suffix, style } => {
                 let value = from + (to - from) * tween.progress(cx.t).clamp(0.0, 1.0);
                 let fill = style.paint.reference(cx);
-                vec![style.line(cx, &fill, style.y, format!("{prefix}{}{suffix}", grouped(value, *decimals)))]
+                vec![style.line(&fill, style.y, format!("{prefix}{}{suffix}", grouped(value, *decimals)))]
             }
             Kind::Group { layers } => layers.iter().map(|layer| layer.render(cx)).collect(),
             Kind::Svg { nodes } => nodes.clone(),

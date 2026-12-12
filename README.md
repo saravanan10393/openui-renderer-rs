@@ -19,6 +19,8 @@ cli/                     The `openui-fframes` binary: render, frames, timeline, 
 examples/                Scripts to try.
 ```
 
+Which parts of OpenUI Lang work, in the core and in the video backend: [docs/coverage.md](docs/coverage.md).
+
 ## Use the core with your own components
 
 `openui-lang` depends only on `serde` and `serde_json`. Describe a library, get the prompt,
@@ -58,6 +60,21 @@ cargo test --release
 Pictures named by a `Picture` component are made by the host from its prompt;
 [Why Studio](https://github.com/saravanan10393/why-studio) is one such host, and writes
 the scripts with a model.
+
+## Watch it stream
+
+The video is drawn while its script is still being written, with no browser and no Node:
+
+```sh
+./target/release/openui-fframes watch --replay examples/streaming-demo.openui --cps 300   # a file, fed at a model's pace
+your-model | ./target/release/openui-fframes watch [--media <dir>] [--scale 0.5]         # OpenUI Lang on stdin, as it arrives
+```
+
+A window opens and plays the newest scene in a loop while the text arrives: a scene appears
+when its statement is complete and gains a layer with every statement after it (the title
+bar counts statements and scenes); when the text ends the whole film plays from the start.
+A line that cannot be drawn leaves the last good picture on screen. `--dump <dir>` writes
+the picture after each change as a numbered PNG instead of opening a window.
 
 ## Licence
 

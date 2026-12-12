@@ -48,6 +48,10 @@ pub(super) fn particles(p: &Props) -> Particles3D {
     }
 }
 
+/// The phase of a full turn, as first written: the exact `TAU` would move every particle.
+#[allow(clippy::approx_constant)]
+const TURN: f32 = 6.283;
+
 impl Particles3D {
     pub(super) fn node(&self, t: f32) -> Option<Node> {
         let since = t - self.start;
@@ -61,17 +65,17 @@ impl Particles3D {
                 // Where it rests, inside a box of the size of the spread around the centre.
                 let (mut x, mut y, mut z) = ((r(1) - 0.5) * sx, (r(2) - 0.5) * sy, (r(3) - 0.5) * sz);
                 let pace = self.speed * (0.5 + r(4));
-                let mut opacity = self.opacity * (0.55 + 0.45 * (t * (1.0 + 2.0 * r(5)) + r(6) * 6.283).sin());
+                let mut opacity = self.opacity * (0.55 + 0.45 * (t * (1.0 + 2.0 * r(5)) + r(6) * TURN).sin());
                 match self.motion {
                     Motion::Drift => {
-                        x += 0.25 * (t * 0.4 * pace + r(7) * 6.283).sin();
-                        y += 0.2 * (t * 0.3 * pace + r(8) * 6.283).sin();
-                        z += 0.25 * (t * 0.35 * pace + r(9) * 6.283).cos();
+                        x += 0.25 * (t * 0.4 * pace + r(7) * TURN).sin();
+                        y += 0.2 * (t * 0.3 * pace + r(8) * TURN).sin();
+                        z += 0.25 * (t * 0.35 * pace + r(9) * TURN).cos();
                     }
                     Motion::Rise | Motion::Fall => {
                         let way = if matches!(self.motion, Motion::Rise) { 1.0 } else { -1.0 };
                         y = (y + sy / 2.0 + way * since * 0.5 * pace).rem_euclid(sy.max(0.001)) - sy / 2.0;
-                        x += 0.15 * (t * pace + r(7) * 6.283).sin();
+                        x += 0.15 * (t * pace + r(7) * TURN).sin();
                         // Fades in and out at the ends of its path, so nothing pops.
                         opacity *= (1.0 - (y / (sy / 2.0).max(0.001)).abs()).clamp(0.0, 0.25) * 4.0;
                     }

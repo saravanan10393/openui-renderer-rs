@@ -17,6 +17,9 @@ serde.workspace = true
 serde_json.workspace = true
 # Frames of the studio's live preview are sent as JPEG.
 jpeg-encoder = "0.6"
+# The window of `watch`: the same two crates the fframes player opens its window with.
+winit = "0.30"
+softbuffer = "0.4"
 
 [target.'cfg(not(windows))'.dependencies]
 fframes = { workspace = true, features = ["h264", "libav-agree-gpl"] }

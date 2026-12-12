@@ -15,6 +15,7 @@ use std::process::ExitCode;
 
 mod lang;
 mod live;
+mod watch;
 
 use live::Live;
 
@@ -46,6 +47,20 @@ fn main() -> ExitCode {
         let args: Vec<String> = std::env::args().skip(2).collect();
         let library = args.iter().position(|arg| arg == "--library").and_then(|at| args.get(at + 1));
         return lang::main(args.first().map_or("", String::as_str), library.map(String::as_str));
+    }
+
+    // `openui-fframes watch [--replay film.openui --cps 300] [--media folder] [--scale 0.5]
+    // [--dump folder]`: a window that draws the video while its OpenUI Lang is still being
+    // written, read from stdin or replayed from a file at a model's pace. With --dump, the
+    // picture after each change is written to a folder instead.
+    if std::env::args().nth(1).as_deref() == Some("watch") {
+        return match watch::Watch::parse(std::env::args().skip(2)) {
+            Some(watch) => watch::main(watch),
+            None => {
+                eprintln!("{}", watch::USAGE);
+                ExitCode::FAILURE
+            }
+        };
     }
 
     // `openui-fframes live --script x.json --from 3 --to 9`: the studio's live preview.

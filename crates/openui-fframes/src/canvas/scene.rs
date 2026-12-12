@@ -204,7 +204,7 @@ impl CanvasScene {
         let fps = frame.fps.max(1) as f32;
         let voice = self.sounds.iter().find(|sound| sound.voice).and_then(|sound| {
             let audio = ctx.get_audio(&sound.file)?;
-            (t >= sound.start).then(|| (audio, ((t - sound.start) * fps) as usize))
+            (t >= sound.start).then_some((audio, ((t - sound.start) * fps) as usize))
         });
         let music = self.music.as_ref().and_then(|file| Some((ctx.get_audio(file)?, frame.global_index)));
         let levels = Levels { voice: loudness(voice, frame.fps), music: loudness(music, frame.fps) };

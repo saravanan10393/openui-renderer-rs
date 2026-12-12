@@ -399,10 +399,10 @@ pub(crate) fn serialize_number<S: Serializer>(n: f64, s: S) -> Result<S::Ok, S::
         return s.serialize_unit();
     }
     if n.fract() == 0.0 {
-        if n >= 0.0 && n < 18_446_744_073_709_551_616.0 {
+        if (0.0..18_446_744_073_709_551_616.0).contains(&n) {
             return s.serialize_u64(n as u64);
         }
-        if n < 0.0 && n >= -9_223_372_036_854_775_808.0 {
+        if (-9_223_372_036_854_775_808.0..0.0).contains(&n) {
             return s.serialize_i64(n as i64);
         }
     }

@@ -93,7 +93,7 @@ impl<const W: usize, const H: usize> OpenUiVideo<W, H> {
         for i in 0..scenes.len() {
             let (head, tail) = scenes.split_at_mut(i + 1);
             let next = match tail.first() {
-                Some(Some(script::SceneNode::Scene(next))) => Some(&*next),
+                Some(Some(script::SceneNode::Scene(next))) => Some(next),
                 _ => None,
             };
             if let Some(script::SceneNode::Scene(scene)) = &mut head[i] {

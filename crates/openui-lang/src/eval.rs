@@ -35,8 +35,11 @@ pub struct RuntimeFunction {
     /// JSON Schema of the return value, checked after each call.
     pub returns: Option<Value>,
     /// Receives the args by name. An `Err` is reported and the call evaluates to `null`.
-    pub func: Box<dyn Fn(&Object) -> Result<Value, String>>,
+    pub func: FunctionImpl,
 }
+
+/// The implementation of a library function: args by name in, a value or a message out.
+pub type FunctionImpl = Box<dyn Fn(&Object) -> Result<Value, String>>;
 
 /// What the evaluator needs from its host.
 #[derive(Clone, Copy)]
