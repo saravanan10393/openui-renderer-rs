@@ -1,0 +1,15 @@
+[package]
+name = "openui-lang"
+version = "0.1.0"
+edition = "2024"
+description = "OpenUI Lang in Rust: component libraries, prompt generation and the parser. No rendering."
+license = "MIT"
+repository = "https://github.com/saravanan10393/openui-lang-rs"
+readme = "README.md"
+keywords = ["openui", "generative-ui", "llm", "parser"]
+categories = ["parser-implementations"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: numbers in JSON text must parse to the same f64 as in JavaScript.
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }

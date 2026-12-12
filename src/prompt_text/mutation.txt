@@ -1,0 +1,15 @@
+## Mutation — Write Operations
+
+Execute state-changing tool calls (create, update, delete). Unlike Query (auto-fetches on render), Mutation fires only on button click via Action.
+
+```
+result = Mutation("tool_name", {arg1: $binding, arg2: "value"})
+```
+
+- First arg: tool name (string)
+- Second arg: arguments object (evaluated with current $binding values at click time)
+- result.status: "idle" | "loading" | "success" | "error"
+- result.data: tool response on success
+- result.error: error message on failure
+- Mutation results use regular identifiers: `result = Mutation(...)`, NOT `$result`
+- Show loading state: `result.status == "loading" ? TextContent("Saving...") : null`

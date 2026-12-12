@@ -1,0 +1,1016 @@
+{
+ "parse": [
+  {
+   "raw": "",
+   "streaming": false,
+   "parsed": {
+    "content": "",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "",
+   "streaming": true,
+   "parsed": {
+    "content": "",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "plain text only",
+   "streaming": false,
+   "parsed": {
+    "content": "plain text only",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "plain text only",
+   "streaming": true,
+   "parsed": {
+    "content": "plain text only",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "line one\nline two\n",
+   "streaming": false,
+   "parsed": {
+    "content": "line one\nline two\n",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "line one\nline two\n",
+   "streaming": true,
+   "parsed": {
+    "content": "line one\nline two\n",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nroot = Stack([])",
+   "streaming": false,
+   "parsed": {
+    "content": "root = Stack([])",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nroot = Stack([])",
+   "streaming": true,
+   "parsed": {
+    "content": "root = Stack([])",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content?library=ui&version=2\nroot = Stack([])\n]]>openui:end",
+   "streaming": false,
+   "parsed": {
+    "content": "root = Stack([])",
+    "context": null,
+    "attributes": {
+     "library": "ui",
+     "version": "2"
+    },
+    "end": true
+   }
+  },
+  {
+   "raw": "]]>openui:content?library=ui&version=2\nroot = Stack([])\n]]>openui:end",
+   "streaming": true,
+   "parsed": {
+    "content": "root = Stack([])",
+    "context": null,
+    "attributes": {
+     "library": "ui",
+     "version": "2"
+    },
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nroot = Stack([])\n]]>openui:context\n{\"a\": 1}\n]]>openui:end\n",
+   "streaming": false,
+   "parsed": {
+    "content": "root = Stack([])",
+    "context": {
+     "a": 1
+    },
+    "attributes": {},
+    "end": true
+   }
+  },
+  {
+   "raw": "]]>openui:content\nroot = Stack([])\n]]>openui:context\n{\"a\": 1}\n]]>openui:end\n",
+   "streaming": true,
+   "parsed": {
+    "content": "root = Stack([])",
+    "context": {
+     "a": 1
+    },
+    "attributes": {},
+    "end": true
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:context\nnot json\n]]>openui:end",
+   "streaming": false,
+   "parsed": {
+    "content": "body",
+    "context": "not json",
+    "attributes": {},
+    "end": true
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:context\nnot json\n]]>openui:end",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": "not json",
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "preface text\n]]>openui:content\nbody",
+   "streaming": false,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "preface text\n]]>openui:content\nbody",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "preface only\n]]>openui:context\n{\"x\":[1,2]}",
+   "streaming": false,
+   "parsed": {
+    "content": "preface only",
+    "context": {
+     "x": [
+      1,
+      2
+     ]
+    },
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "preface only\n]]>openui:context\n{\"x\":[1,2]}",
+   "streaming": true,
+   "parsed": {
+    "content": "preface only",
+    "context": {
+     "x": [
+      1,
+      2
+     ]
+    },
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nfirst attempt]]>openui:content\nsecond attempt\n]]>openui:end",
+   "streaming": false,
+   "parsed": {
+    "content": "second attempt",
+    "context": null,
+    "attributes": {},
+    "end": true
+   }
+  },
+  {
+   "raw": "]]>openui:content\nfirst attempt]]>openui:content\nsecond attempt\n]]>openui:end",
+   "streaming": true,
+   "parsed": {
+    "content": "second attempt",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nfirst\n]]>openui:end\n]]>openui:content?retry=1\nsecond",
+   "streaming": false,
+   "parsed": {
+    "content": "second",
+    "context": null,
+    "attributes": {
+     "retry": "1"
+    },
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nfirst\n]]>openui:end\n]]>openui:content?retry=1\nsecond",
+   "streaming": true,
+   "parsed": {
+    "content": "second",
+    "context": null,
+    "attributes": {
+     "retry": "1"
+    },
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:context\n{\"early\":true}\n]]>openui:content\nbody",
+   "streaming": false,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:context\n{\"early\":true}\n]]>openui:content\nbody",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\r\nbody line\r\n]]>openui:end\r\n",
+   "streaming": false,
+   "parsed": {
+    "content": "body line",
+    "context": null,
+    "attributes": {},
+    "end": true
+   }
+  },
+  {
+   "raw": "]]>openui:content\r\nbody line\r\n]]>openui:end\r\n",
+   "streaming": true,
+   "parsed": {
+    "content": "body line",
+    "context": null,
+    "attributes": {},
+    "end": true
+   }
+  },
+  {
+   "raw": "]]>openui:content?a=1&b&=c&d=x%20y+z&e=%E2%9C%93&f=%zz&g=%E2%28&1=one&0=zero&__proto__=p&a=2\nbody",
+   "streaming": false,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {
+     "0": "zero",
+     "1": "one",
+     "a": "2",
+     "b": "",
+     "d": "x y z",
+     "e": "✓",
+     "f": "%zz",
+     "g": "%E2%28"
+    },
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content?a=1&b&=c&d=x%20y+z&e=%E2%9C%93&f=%zz&g=%E2%28&1=one&0=zero&__proto__=p&a=2\nbody",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {
+     "0": "zero",
+     "1": "one",
+     "a": "2",
+     "b": "",
+     "d": "x y z",
+     "e": "✓",
+     "f": "%zz",
+     "g": "%E2%28"
+    },
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content?\nbody",
+   "streaming": false,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content?\nbody",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:unknown\nstuff\n]]>openui:content\nbody",
+   "streaming": false,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:unknown\nstuff\n]]>openui:content\nbody",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:Content\nnot a marker (uppercase)",
+   "streaming": false,
+   "parsed": {
+    "content": "]]>openui:Content\nnot a marker (uppercase)",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:Content\nnot a marker (uppercase)",
+   "streaming": true,
+   "parsed": {
+    "content": "]]>openui:Content\nnot a marker (uppercase)",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content extra\nnot a marker",
+   "streaming": false,
+   "parsed": {
+    "content": "]]>openui:content extra\nnot a marker",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content extra\nnot a marker",
+   "streaming": true,
+   "parsed": {
+    "content": "]]>openui:content extra\nnot a marker",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": " ]]>openui:content\nindented is not a marker",
+   "streaming": false,
+   "parsed": {
+    "content": "indented is not a marker",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": " ]]>openui:content\nindented is not a marker",
+   "streaming": true,
+   "parsed": {
+    "content": "indented is not a marker",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:end\ntrailing text",
+   "streaming": false,
+   "parsed": {
+    "content": "body\ntrailing text",
+    "context": null,
+    "attributes": {},
+    "end": true
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:end\ntrailing text",
+   "streaming": true,
+   "parsed": {
+    "content": "body\ntrailing text",
+    "context": null,
+    "attributes": {},
+    "end": true
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:end\n\n",
+   "streaming": false,
+   "parsed": {
+    "content": "body\n\n",
+    "context": null,
+    "attributes": {},
+    "end": true
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:end\n\n",
+   "streaming": true,
+   "parsed": {
+    "content": "body\n\n",
+    "context": null,
+    "attributes": {},
+    "end": true
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:en",
+   "streaming": false,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:en",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:",
+   "streaming": false,
+   "parsed": {
+    "content": "body\n]]>openui:",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>",
+   "streaming": false,
+   "parsed": {
+    "content": "body\n]]>",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]",
+   "streaming": false,
+   "parsed": {
+    "content": "body\n]]",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody text]]>openui:con",
+   "streaming": false,
+   "parsed": {
+    "content": "body text]]>openui:con",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody text]]>openui:con",
+   "streaming": true,
+   "parsed": {
+    "content": "body text",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody text]]>openui:content",
+   "streaming": false,
+   "parsed": {
+    "content": "",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody text]]>openui:content",
+   "streaming": true,
+   "parsed": {
+    "content": "body text",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody text]]>other",
+   "streaming": false,
+   "parsed": {
+    "content": "body text]]>other",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody text]]>other",
+   "streaming": true,
+   "parsed": {
+    "content": "body text]]>other",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "streaming text\n]]>ope",
+   "streaming": false,
+   "parsed": {
+    "content": "streaming text\n]]>ope",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "streaming text\n]]>ope",
+   "streaming": true,
+   "parsed": {
+    "content": "streaming text",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "streaming text\n]",
+   "streaming": false,
+   "parsed": {
+    "content": "streaming text\n]",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "streaming text\n]",
+   "streaming": true,
+   "parsed": {
+    "content": "streaming text",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "streaming text\r\n]]>",
+   "streaming": false,
+   "parsed": {
+    "content": "streaming text\r\n]]>",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "streaming text\r\n]]>",
+   "streaming": true,
+   "parsed": {
+    "content": "streaming text",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]",
+   "streaming": false,
+   "parsed": {
+    "content": "]",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]",
+   "streaming": true,
+   "parsed": {
+    "content": "",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:context\n{\"partial\": tr",
+   "streaming": false,
+   "parsed": {
+    "content": "body",
+    "context": "{\"partial\": tr",
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:context\n{\"partial\": tr",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": "{\"partial\": tr",
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:context\n\"just a string\"\n",
+   "streaming": false,
+   "parsed": {
+    "content": "body",
+    "context": "just a string",
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:context\n\"just a string\"\n",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": "just a string",
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:context\n42",
+   "streaming": false,
+   "parsed": {
+    "content": "body",
+    "context": 42,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:context\n42",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": 42,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:context\n{\"b\":1,\"a\":{\"2\":0,\"1\":0},\"n\":1.50,\"big\":1e21}",
+   "streaming": false,
+   "parsed": {
+    "content": "body",
+    "context": {
+     "b": 1,
+     "a": {
+      "1": 0,
+      "2": 0
+     },
+     "n": 1.5,
+     "big": 1e+21
+    },
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:context\n{\"b\":1,\"a\":{\"2\":0,\"1\":0},\"n\":1.50,\"big\":1e21}",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": {
+     "b": 1,
+     "a": {
+      "1": 0,
+      "2": 0
+     },
+     "n": 1.5,
+     "big": 1e+21
+    },
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:context\n\n]]>openui:end",
+   "streaming": false,
+   "parsed": {
+    "content": "body",
+    "context": "",
+    "attributes": {},
+    "end": true
+   }
+  },
+  {
+   "raw": "]]>openui:content\nbody\n]]>openui:context\n\n]]>openui:end",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": "",
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:end\n]]>openui:content\nbody",
+   "streaming": false,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:end\n]]>openui:content\nbody",
+   "streaming": true,
+   "parsed": {
+    "content": "body",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:end",
+   "streaming": false,
+   "parsed": {
+    "content": "",
+    "context": null,
+    "attributes": {},
+    "end": true
+   }
+  },
+  {
+   "raw": "]]>openui:end",
+   "streaming": true,
+   "parsed": {
+    "content": "",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "text ]]> with a marker-like sequence\nmore",
+   "streaming": false,
+   "parsed": {
+    "content": "text ]]> with a marker-like sequence\nmore",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "text ]]> with a marker-like sequence\nmore",
+   "streaming": true,
+   "parsed": {
+    "content": "text ]]> with a marker-like sequence\nmore",
+    "context": null,
+    "attributes": {},
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content?x=é&%F0%9F%90%A6=bird\n🐦 body",
+   "streaming": false,
+   "parsed": {
+    "content": "🐦 body",
+    "context": null,
+    "attributes": {
+     "x": "é",
+     "🐦": "bird"
+    },
+    "end": false
+   }
+  },
+  {
+   "raw": "]]>openui:content?x=é&%F0%9F%90%A6=bird\n🐦 body",
+   "streaming": true,
+   "parsed": {
+    "content": "🐦 body",
+    "context": null,
+    "attributes": {
+     "x": "é",
+     "🐦": "bird"
+    },
+    "end": false
+   }
+  }
+ ],
+ "build": [
+  {
+   "input": {
+    "content": "root = Stack([])"
+   },
+   "built": "]]>openui:content\nroot = Stack([])"
+  },
+  {
+   "input": {
+    "content": "body",
+    "end": true
+   },
+   "built": "]]>openui:content\nbody\n]]>openui:end"
+  },
+  {
+   "input": {
+    "content": "body",
+    "context": {
+     "a": 1,
+     "b": [
+      1,
+      2
+     ]
+    },
+    "end": true
+   },
+   "built": "]]>openui:content\nbody\n]]>openui:context\n{\"a\":1,\"b\":[1,2]}\n]]>openui:end"
+  },
+  {
+   "input": {
+    "content": "body",
+    "context": "raw context text"
+   },
+   "built": "]]>openui:content\nbody\n]]>openui:context\nraw context text"
+  },
+  {
+   "input": {
+    "content": "body",
+    "context": null
+   },
+   "built": "]]>openui:content\nbody"
+  },
+  {
+   "input": {
+    "content": "body",
+    "context": 0
+   },
+   "built": "]]>openui:content\nbody\n]]>openui:context\n0"
+  },
+  {
+   "input": {
+    "content": "body",
+    "context": false
+   },
+   "built": "]]>openui:content\nbody\n]]>openui:context\nfalse"
+  },
+  {
+   "input": {
+    "content": "body",
+    "context": []
+   },
+   "built": "]]>openui:content\nbody\n]]>openui:context\n[]"
+  },
+  {
+   "input": {
+    "content": "body",
+    "attributes": {}
+   },
+   "built": "]]>openui:content\nbody"
+  },
+  {
+   "input": {
+    "content": "body",
+    "attributes": {
+     "library": "ui",
+     "version": "2"
+    }
+   },
+   "built": "]]>openui:content?library=ui&version=2\nbody"
+  },
+  {
+   "input": {
+    "content": "body",
+    "attributes": {
+     "0": "zero",
+     "1": "one",
+     "a b": "c d",
+     "x&y": "1=2",
+     "é": "✓ 🐦",
+     "!'()~*": "-_.",
+     "%": "+"
+    },
+    "end": true
+   },
+   "built": "]]>openui:content?0=zero&1=one&a+b=c+d&x%26y=1%3D2&%C3%A9=%E2%9C%93+%F0%9F%90%A6&%21%27%28%29%7E*=-_.&%25=%2B\nbody\n]]>openui:end"
+  },
+  {
+   "input": {
+    "content": "",
+    "attributes": {
+     "empty": ""
+    },
+    "context": {
+     "nested": {
+      "deep": [
+       null,
+       true,
+       1.5,
+       "s"
+      ]
+     }
+    },
+    "end": false
+   },
+   "built": "]]>openui:content?empty=\n\n]]>openui:context\n{\"nested\":{\"deep\":[null,true,1.5,\"s\"]}}"
+  },
+  {
+   "input": {
+    "content": "multi\nline\ncontent\n",
+    "context": {
+     "n": 1e+21,
+     "m": 0.000001,
+     "k": 0
+    }
+   },
+   "built": "]]>openui:content\nmulti\nline\ncontent\n\n]]>openui:context\n{\"n\":1e+21,\"m\":0.000001,\"k\":0}"
+  }
+ ]
+}

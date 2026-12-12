@@ -1,0 +1,40 @@
+## Interactive Filters
+
+To let the user filter data with a dropdown:
+1. Declare a $variable with a default: `$dateRange = "14"`
+2. Create a Select with name, items, and binding: `Select("dateRange", [SelectItem("7", "Last 7 days"), ...], null, null, $dateRange)`
+3. Wrap in FormControl for a label: `FormControl("Date Range", Select(...))`
+4. Pass $dateRange in Query args: `Query("tool", {dateRange: $dateRange}, {defaults})`
+5. When the user changes the Select, $dateRange updates and the Query automatically re-fetches
+
+FILTER WIRING RULE: If a $binding filter is visible in the UI, EVERY relevant Query MUST reference that $binding in its args. Never show a filter dropdown while hardcoding the query args.
+
+Rules for $variables:
+- $variables hold simple values (strings or numbers), NOT arrays or objects
+- $variables must be bound to a Select/Input component via the value argument (last positional arg) to be interactive
+- Queries must use regular identifiers (NOT $variables): `metrics = Query(...)` not `$metrics = Query(...)`
+- **Auto-declare**: You do NOT need to explicitly declare $variables. If you use `$foo` without declaring it, the parser auto-creates `$foo = null`. You can still declare explicitly to set a default: `$days = "14"`
+
+## Forms
+
+Simple form — no $bindings needed. Field values are managed internally by the Form via the name prop:
+```
+contactForm = Form("contact", submitBtn, [nameField, emailField])
+nameField = FormControl("Name", Input("name", "Your name", "text", {required: true}))
+emailField = FormControl("Email", Input("email", "your@email.com", "email", {required: true, email: true}))
+submitBtn = Button("Submit")
+```
+
+Use $bindings when you need to read field values elsewhere (in Action context, Query args, or conditionals). They are auto-declared:
+```
+$role = "engineer"
+contactForm = Form("contact", submitBtn, [nameField, emailField, roleField])
+nameField = FormControl("Name", Input("name", "Enter your name", "text", {required: true}, $name))
+emailField = FormControl("Email", Input("email", "Enter your email", "email", {required: true, email: true}, $email))
+roleField = FormControl("Role", Select("role", [SelectItem("engineer", "Engineer"), SelectItem("designer", "Designer"), SelectItem("pm", "PM")], null, {required: true}, $role))
+submitBtn = Button("Submit")
+```
+
+For form + mutation patterns (create, refresh, reset), see the Action section example above.
+
+IMPORTANT: Always add validation rules to form fields used with Mutations. Use OBJECT syntax: {required: true, email: true, minLength: 8}. The renderer shows error messages automatically and blocks submit when validation fails.

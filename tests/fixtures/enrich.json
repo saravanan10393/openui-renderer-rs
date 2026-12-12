@@ -1,0 +1,2914 @@
+{
+ "cases": [
+  {
+   "name": "ui/004",
+   "schema": "ui",
+   "input": "root = Stack([Nope(\"x\"), Text(\"ok\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "unknown-component",
+     "message": "Unknown component \"Nope\" — not found in catalog or builtins. Available components: Stack, Card, Text, Button, Input, Select, SelectItem, Table, Col, Chart, Series, Tag, Grad",
+     "component": "Nope",
+     "statementId": "root",
+     "hint": "Available components: Stack, Card, Text, Grad, Button, Input, SelectItem, Select, Col, Table, Series, Chart, Tag"
+    }
+   ]
+  },
+  {
+   "name": "ui/005",
+   "schema": "ui",
+   "input": "root = Stack([Text()])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/text\" — signature: Text(text*: string, size: \"s\"|\"m\"|\"l\", weight*: number)",
+     "component": "Text",
+     "path": "/text",
+     "statementId": "root",
+     "hint": "Signature: Text(text*, size, weight*) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "ui/006",
+   "schema": "ui",
+   "input": "root = Stack([Text(\"a\", \"s\", 1, 2, 3)])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "excess-args",
+     "message": "Text takes 3 arg(s), got 5 (2 excess dropped)",
+     "component": "Text",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/007",
+   "schema": "ui",
+   "input": "root = Stack([Text(5)])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/text\" expects string but got number",
+     "component": "Text",
+     "path": "/text",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/008",
+   "schema": "ui",
+   "input": "root = Stack([Text(\"a\", \"huge\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/size\" expects one of [\"s\", \"m\", \"l\"] but got \"huge\"",
+     "component": "Text",
+     "path": "/size",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/010",
+   "schema": "ui",
+   "input": "root = Stack([Text(null)])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "null-required",
+     "message": "required field \"/text\" cannot be null — signature: Text(text*: string, size: \"s\"|\"m\"|\"l\", weight*: number)",
+     "component": "Text",
+     "path": "/text",
+     "statementId": "root",
+     "hint": "Signature: Text(text*, size, weight*) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "ui/011",
+   "schema": "ui",
+   "input": "root = Stack([Text(\"a\", \"s\", \"bold\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/weight\" expects number but got string",
+     "component": "Text",
+     "path": "/weight",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/020",
+   "schema": "ui",
+   "input": "main = Stack([Text(\"fallback\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement. Rendering the first statement that calls the root component Stack",
+     "component": "Stack",
+     "statementId": "main",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "name": "ui/021",
+   "schema": "ui",
+   "input": "a = Text(\"no root here\")\nb = Card([a])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement, and no statement calls the root component Stack",
+     "component": "Stack"
+    }
+   ]
+  },
+  {
+   "name": "ui/022",
+   "schema": "ui",
+   "input": "root = \"just a string\"",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "root does not evaluate to a component",
+     "component": "Stack",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/023",
+   "schema": "ui",
+   "input": "root = [Text(\"a\")]",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "root does not evaluate to a component",
+     "component": "Stack",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/024",
+   "schema": "ui",
+   "input": "root = 5",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "root does not evaluate to a component",
+     "component": "Stack",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/026",
+   "schema": "ui",
+   "input": "root = other\nother = \"text\"",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "root does not evaluate to a component",
+     "component": "Stack",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/038",
+   "schema": "ui",
+   "input": "$dark = false\nroot = $dark ? \"a\" : \"b\"",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "root does not evaluate to a component",
+     "component": "Stack",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/053",
+   "schema": "ui",
+   "input": "root = Stack(",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/children\" — signature: Stack(children*: array, direction: \"row\"|\"column\", gap*: \"s\"|\"m\"|\"l\")",
+     "component": "Stack",
+     "path": "/children",
+     "statementId": "root",
+     "hint": "Signature: Stack(children*, direction, gap*) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "ui/060",
+   "schema": "ui",
+   "input": "root = Stack([Text(\"a\", \"s\", .5)])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "excess-args",
+     "message": "Text takes 3 arg(s), got 4 (1 excess dropped)",
+     "component": "Text",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/061",
+   "schema": "ui",
+   "input": "root = Stack([Text(\"a\", \"s\", 1.)])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "excess-args",
+     "message": "Text takes 3 arg(s), got 4 (1 excess dropped)",
+     "component": "Text",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/062",
+   "schema": "ui",
+   "input": "root = Stack([Text(text: \"named\"), Text(\"b\", size: \"s\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/weight\" expects number but got string",
+     "component": "Text",
+     "path": "/weight",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "null-required",
+     "message": "required field \"/text\" cannot be null — signature: Text(text*: string, size: \"s\"|\"m\"|\"l\", weight*: number)",
+     "component": "Text",
+     "path": "/text",
+     "statementId": "root",
+     "hint": "Signature: Text(text*, size, weight*) — * marks required"
+    },
+    {
+     "source": "parser",
+     "code": "excess-args",
+     "message": "Text takes 3 arg(s), got 4 (1 excess dropped)",
+     "component": "Text",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/063",
+   "schema": "ui",
+   "input": "root = Stack([Query(\"tool\", {})])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "inline-reserved",
+     "message": "Query() must be declared as a top-level statement, not used inline as a value",
+     "component": "Query",
+     "statementId": "root",
+     "hint": "Declare as a top-level statement: myVar = Query(...)"
+    }
+   ]
+  },
+  {
+   "name": "ui/064",
+   "schema": "ui",
+   "input": "root = Stack([Text(@toString(1))])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "inline-reserved",
+     "message": "toString() must be declared as a top-level statement, not used inline as a value",
+     "component": "toString",
+     "statementId": "root",
+     "hint": "Declare as a top-level statement: myVar = toString(...)"
+    },
+    {
+     "source": "parser",
+     "code": "null-required",
+     "message": "required field \"/text\" cannot be null — signature: Text(text*: string, size: \"s\"|\"m\"|\"l\", weight*: number)",
+     "component": "Text",
+     "path": "/text",
+     "statementId": "root",
+     "hint": "Signature: Text(text*, size, weight*) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "ui/065",
+   "schema": "ui",
+   "input": "root = Stack([Text(@Nope(1))])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "unknown-function",
+     "message": "Unknown function \"@Nope\": not a built-in or action step. The call evaluates to null",
+     "component": "Nope",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "null-required",
+     "message": "required field \"/text\" cannot be null — signature: Text(text*: string, size: \"s\"|\"m\"|\"l\", weight*: number)",
+     "component": "Text",
+     "path": "/text",
+     "statementId": "root",
+     "hint": "Signature: Text(text*, size, weight*) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "ui/066",
+   "schema": "ui",
+   "input": "root = Stack([Text(@Percent(1, 4)), Text(@Percent(3)), Text(@Percent()), Text(@Percent(\"x\")), Text(@Percent(1, 2, 3))])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/part\" — signature: Percent(part*: number, total*: number)",
+     "component": "Percent",
+     "path": "/part",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/part\" expects number but got string",
+     "component": "Percent",
+     "path": "/part",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "excess-args",
+     "message": "Percent takes 2 arg(s), got 3 (1 excess dropped)",
+     "component": "Percent",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/067",
+   "schema": "ui",
+   "input": "root = Stack([Button(\"Copy\", @Copy(\"text\")), Button(\"Rich\", @Copy(\"text\", \"rich\")), Button(\"Bad\", @Copy(\"text\", \"nope\")), Button(\"T\", @Track(\"e\", {a: 1}))])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/format\" expects one of [\"plain\", \"rich\"] but got \"nope\"",
+     "component": "Copy",
+     "path": "/format",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/071",
+   "schema": "ui",
+   "input": "a = Query(\"t\", {x: b.y})\nb = Query(\"t\", {x: a.y})\nroot = Stack([Text(a.z)])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "query-cycle",
+     "message": "Queries a, b read each other's results, so none of them can run first. They do not run",
+     "component": "Query",
+     "statementId": "a"
+    }
+   ]
+  },
+  {
+   "name": "ui/072",
+   "schema": "ui",
+   "input": "a = Query(\"t\", {x: a.y})\nroot = Stack([Text(a.z)])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "query-cycle",
+     "message": "Queries a read each other's results, so none of them can run first. They do not run",
+     "component": "Query",
+     "statementId": "a"
+    }
+   ]
+  },
+  {
+   "name": "ui/073",
+   "schema": "ui",
+   "input": "a = Query(\"t\", {x: b.y})\nb = Query(\"t\", {x: c.y})\nc = Query(\"t\", {x: a.y})\nd = Query(\"t\", {x: c.y})\nroot = Stack([Text(d.z)])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "query-cycle",
+     "message": "Queries a, b, c read each other's results, so none of them can run first. They do not run",
+     "component": "Query",
+     "statementId": "a"
+    }
+   ]
+  },
+  {
+   "name": "ui/078",
+   "schema": "ui",
+   "input": "root = Stack([Tag(\"t\", {id: \"x\"}, {a: \"no\"}, 3.5, [\"s\", \"xl\"], null, \"yes\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/meta/id\" expects number but got string",
+     "component": "Tag",
+     "path": "/meta/id",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/sizes/1\" expects one of [\"s\", \"m\"] but got \"xl\"",
+     "component": "Tag",
+     "path": "/sizes/1",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/on\" expects boolean but got string",
+     "component": "Tag",
+     "path": "/on",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/079",
+   "schema": "ui",
+   "input": "root = Stack([Tag(\"t\", {note: \"missing id\"}, [1, 2], \"3\", \"s\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/meta/id\"",
+     "component": "Tag",
+     "path": "/meta/id",
+     "statementId": "root",
+     "hint": "Signature: Tag(label*, meta, scores, count, sizes, extra, on) — * marks required"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/scores\" expects object but got array",
+     "component": "Tag",
+     "path": "/scores",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/count\" expects number but got string",
+     "component": "Tag",
+     "path": "/count",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/sizes\" expects array but got string",
+     "component": "Tag",
+     "path": "/sizes",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/081",
+   "schema": "ui",
+   "input": "root = Stack([Chart([\"a\", \"b\"], [Series(\"s\", [1, 2]), Series(\"t\", [3, \"x\"])], {kind: \"percent\", digits: 1}, \"bar\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/values/1\" expects number but got string",
+     "component": "Series",
+     "path": "/values/1",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/082",
+   "schema": "ui",
+   "input": "root = Stack([Chart([\"a\"], [Series(\"s\", [1])], {kind: \"other\"}, \"line\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/format/kind\" expects one of [\"number\", \"percent\"] but got \"other\"",
+     "component": "Chart",
+     "path": "/format/kind",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/kind\" expects one of [\"bar\"] but got \"line\"",
+     "component": "Chart",
+     "path": "/kind",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/083",
+   "schema": "ui",
+   "input": "root = Stack([Chart(\"a\", Series(\"s\", [1]))])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/labels\" expects array but got string",
+     "component": "Chart",
+     "path": "/labels",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/series\" expects array but got component \"Series\"",
+     "component": "Chart",
+     "path": "/series",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/084",
+   "schema": "ui",
+   "input": "root = Stack([Table([Col(\"h\", [1, \"two\", null, true])], null), Table([Col(\"h\", [])], \"cap\"), Table([Col(\"h\", [])])])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "null-required",
+     "message": "required field \"/caption\" cannot be null — signature: Table(columns*: array, caption*)",
+     "component": "Table",
+     "path": "/caption",
+     "statementId": "root",
+     "hint": "Signature: Table(columns*, caption*) — * marks required"
+    },
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/caption\" — signature: Table(columns*: array, caption*)",
+     "component": "Table",
+     "path": "/caption",
+     "statementId": "root",
+     "hint": "Signature: Table(columns*, caption*) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "ui/086",
+   "schema": "ui",
+   "input": "root = Stack([Select(\"s\", [Text(\"wrong\"), \"str\", 5])])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/items/1\" expects SelectItem but got string",
+     "component": "Select",
+     "path": "/items/1",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/items/2\" expects SelectItem but got number",
+     "component": "Select",
+     "path": "/items/2",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/087",
+   "schema": "ui",
+   "input": "root = Stack([Input(\"n\", \"literal value\"), Input(\"m\", 5)])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/value\" expects string but got number",
+     "component": "Input",
+     "path": "/value",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/088",
+   "schema": "ui",
+   "input": "root = Stack([Text(\"a\")], \"diagonal\", \"xl\")",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/direction\" expects one of [\"row\", \"column\"] but got \"diagonal\"",
+     "component": "Stack",
+     "path": "/direction",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/gap\" expects one of [\"s\", \"m\", \"l\"] but got \"xl\"",
+     "component": "Stack",
+     "path": "/gap",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/090",
+   "schema": "ui",
+   "input": "root = Stack(Text(\"not an array\"))",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/children\" expects array but got component \"Text\"",
+     "component": "Stack",
+     "path": "/children",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/091",
+   "schema": "ui",
+   "input": "root = Stack(\"string children\")",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/children\" expects array but got string",
+     "component": "Stack",
+     "path": "/children",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/092",
+   "schema": "ui",
+   "input": "root = Stack([[Text(\"nested array\")]])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/children/0\" expects Card | Text | Button | Input | Select | Table | Chart | Tag but got array",
+     "component": "Stack",
+     "path": "/children/0",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/094",
+   "schema": "ui",
+   "input": "root = Stack([1, \"two\", true, Text(\"mixed\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/children/0\" expects Card | Text | Button | Input | Select | Table | Chart | Tag but got number",
+     "component": "Stack",
+     "path": "/children/0",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/children/1\" expects Card | Text | Button | Input | Select | Table | Chart | Tag but got string",
+     "component": "Stack",
+     "path": "/children/1",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/children/2\" expects Card | Text | Button | Input | Select | Table | Chart | Tag but got boolean",
+     "component": "Stack",
+     "path": "/children/2",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/103",
+   "schema": "ui",
+   "input": "ROOT = Stack([Text(\"case\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement. Rendering the first statement that calls the root component Stack",
+     "component": "Stack",
+     "statementId": "ROOT",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "name": "ui/104",
+   "schema": "ui",
+   "input": "root = stack([text(\"lowercase\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "root does not evaluate to a component",
+     "component": "Stack",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/111",
+   "schema": "ui",
+   "input": "root = Stack({children: [Text(\"a\")]})",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/children\" expects array but got object",
+     "component": "Stack",
+     "path": "/children",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/115",
+   "schema": "ui",
+   "input": "root = = Stack([])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "root does not evaluate to a component",
+     "component": "Stack",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/136",
+   "schema": "ui",
+   "input": "root = Stack([Button(\"x\", Run(q)), Button(\"y\", OpenUrl(\"u\")), Button(\"z\", Set($a, 1))])\nq = Query(\"t\", {})",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/variant\" expects one of [\"primary\", \"ghost\"] but got \"u\"",
+     "component": "Button",
+     "path": "/variant",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/137",
+   "schema": "ui",
+   "input": "root = Stack([Text(Count([1, 2])), Text(@Count([1, 2])), Text(Sum([1]))])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "null-required",
+     "message": "required field \"/text\" cannot be null — signature: Text(text*: string, size: \"s\"|\"m\"|\"l\", weight*: number)",
+     "component": "Text",
+     "path": "/text",
+     "statementId": "root",
+     "hint": "Signature: Text(text*, size, weight*) — * marks required"
+    },
+    {
+     "source": "parser",
+     "code": "null-required",
+     "message": "required field \"/text\" cannot be null — signature: Text(text*: string, size: \"s\"|\"m\"|\"l\", weight*: number)",
+     "component": "Text",
+     "path": "/text",
+     "statementId": "root",
+     "hint": "Signature: Text(text*, size, weight*) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "ui/163",
+   "schema": "ui",
+   "input": "root = Stack([Text(* 2)])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/size\" expects one of [\"s\", \"m\", \"l\"] but got 2",
+     "component": "Text",
+     "path": "/size",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "null-required",
+     "message": "required field \"/text\" cannot be null — signature: Text(text*: string, size: \"s\"|\"m\"|\"l\", weight*: number)",
+     "component": "Text",
+     "path": "/text",
+     "statementId": "root",
+     "hint": "Signature: Text(text*, size, weight*) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "ui/177",
+   "schema": "ui",
+   "input": "root = Stack([Text(\"x\")], \"row\"\nother = Text(\"y\")",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "excess-args",
+     "message": "Stack takes 3 arg(s), got 5 (2 excess dropped)",
+     "component": "Stack",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/178",
+   "schema": "ui",
+   "input": "root = Stack([Text(\"x\" \"y\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/size\" expects one of [\"s\", \"m\", \"l\"] but got \"y\"",
+     "component": "Text",
+     "path": "/size",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/184",
+   "schema": "ui",
+   "input": "root = null",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "root does not evaluate to a component",
+     "component": "Stack",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/185",
+   "schema": "ui",
+   "input": "root = Stack(null)",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "null-required",
+     "message": "required field \"/children\" cannot be null — signature: Stack(children*: array, direction: \"row\"|\"column\", gap*: \"s\"|\"m\"|\"l\")",
+     "component": "Stack",
+     "path": "/children",
+     "statementId": "root",
+     "hint": "Signature: Stack(children*, direction, gap*) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "ui/186",
+   "schema": "ui",
+   "input": "root = Stack()",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/children\" — signature: Stack(children*: array, direction: \"row\"|\"column\", gap*: \"s\"|\"m\"|\"l\")",
+     "component": "Stack",
+     "path": "/children",
+     "statementId": "root",
+     "hint": "Signature: Stack(children*, direction, gap*) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "ui/187",
+   "schema": "ui",
+   "input": "root = Stack([], \"row\", \"s\", \"extra\", 5)",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "excess-args",
+     "message": "Stack takes 3 arg(s), got 5 (2 excess dropped)",
+     "component": "Stack",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/189",
+   "schema": "ui",
+   "input": "first = Stack([Text(\"first stack\")])\nsecond = Stack([Text(\"second stack\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement. Rendering the first statement that calls the root component Stack",
+     "component": "Stack",
+     "statementId": "first",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "name": "ui/190",
+   "schema": "ui",
+   "input": "x = 5\nmain = Stack([Text(\"x\")])\nroot2 = Stack([])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement. Rendering the first statement that calls the root component Stack",
+     "component": "Stack",
+     "statementId": "main",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "name": "ui/191",
+   "schema": "ui",
+   "input": "root = Stack([Text({a: 1}), Text([1, 2]), Text(true), Text(null)])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/text\" expects string but got object",
+     "component": "Text",
+     "path": "/text",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/text\" expects string but got array",
+     "component": "Text",
+     "path": "/text",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/text\" expects string but got boolean",
+     "component": "Text",
+     "path": "/text",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "null-required",
+     "message": "required field \"/text\" cannot be null — signature: Text(text*: string, size: \"s\"|\"m\"|\"l\", weight*: number)",
+     "component": "Text",
+     "path": "/text",
+     "statementId": "root",
+     "hint": "Signature: Text(text*, size, weight*) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "ui/192",
+   "schema": "ui",
+   "input": "root = Stack([Card([Text(\"a\")], 5), Card([Text(\"a\")], true), Card(\"x\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/title\" expects string but got number",
+     "component": "Card",
+     "path": "/title",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/title\" expects string but got boolean",
+     "component": "Card",
+     "path": "/title",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/children\" expects array but got string",
+     "component": "Card",
+     "path": "/children",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "ui/193",
+   "schema": "ui",
+   "input": "root = Stack([Text(\"a\", \"s\", \"700\")])",
+   "names": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/weight\" expects number but got string",
+     "component": "Text",
+     "path": "/weight",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "plain/002",
+   "schema": "plain",
+   "input": "list = List([Note(\"fallback has no root name\")])",
+   "names": [
+    "List",
+    "Note"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement",
+     "component": ""
+    }
+   ]
+  },
+  {
+   "name": "plain/004",
+   "schema": "plain",
+   "input": "root = List([n1, n2])\nn1 = Note(\"one\", \"info\")\nn2 = Note(\"two\", \"loud\")",
+   "names": [
+    "List",
+    "Note"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/tone\" expects one of [\"info\", \"warn\"] but got \"loud\"",
+     "component": "Note",
+     "path": "/tone",
+     "statementId": "n2"
+    }
+   ]
+  },
+  {
+   "name": "plain/005",
+   "schema": "plain",
+   "input": "a = Note(\"a\")\nb = Note(\"b\")",
+   "names": [
+    "List",
+    "Note"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement",
+     "component": ""
+    }
+   ]
+  },
+  {
+   "name": "plain/006",
+   "schema": "plain",
+   "input": "root = List([Note()])",
+   "names": [
+    "List",
+    "Note"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/body\" — signature: Note(body*: string, tone: \"info\"|\"warn\")",
+     "component": "Note",
+     "path": "/body",
+     "statementId": "root",
+     "hint": "Signature: Note(body*, tone) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "plain/007",
+   "schema": "plain",
+   "input": "root = \"string\"",
+   "names": [
+    "List",
+    "Note"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "root does not evaluate to a component",
+     "component": "",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "plain/008",
+   "schema": "plain",
+   "input": "x = 1",
+   "names": [
+    "List",
+    "Note"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement",
+     "component": ""
+    }
+   ]
+  },
+  {
+   "name": "actions/005",
+   "schema": "actions",
+   "input": "root = Bar([Link(\"a\", @Go()), Link(\"b\", @Go(5)), Link(\"c\", @Go(\"/x\", \"extra\")), Link(\"d\", @Nope())])",
+   "names": [
+    "Bar",
+    "Link"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/to\" — signature: Go(to*: string)",
+     "component": "Go",
+     "path": "/to",
+     "statementId": "root",
+     "hint": "Signature: Go(type*, params*) — * marks required"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/to\" expects string but got number",
+     "component": "Go",
+     "path": "/to",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "excess-args",
+     "message": "Go takes 1 arg(s), got 2 (1 excess dropped)",
+     "component": "Go",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "unknown-function",
+     "message": "Unknown function \"@Nope\": not a built-in or action step. The call evaluates to null",
+     "component": "Nope",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "actions/007",
+   "schema": "actions",
+   "input": "root = Bar([], 5)",
+   "names": [
+    "Bar",
+    "Link"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/id\" expects string but got number",
+     "component": "Bar",
+     "path": "/id",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "hand/002",
+   "schema": "hand",
+   "input": "root = Page(\"Title\", [Item(\"a\", 1.5), Item(\"b\", \"2\"), Item(\"c\", null)])",
+   "names": [
+    "Page",
+    "Item",
+    "Box"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/qty\" expects number but got string",
+     "component": "Item",
+     "path": "/qty",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "hand/003",
+   "schema": "hand",
+   "input": "root = Page(\"Title\", [Item(\"a\", 1, \"tags\"), Item(\"b\", 1, [1, 2]), Item(\"c\", 1, null)])",
+   "names": [
+    "Page",
+    "Item",
+    "Box"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/tags\" expects array but got string",
+     "component": "Item",
+     "path": "/tags",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/tags/0\" expects string but got number",
+     "component": "Item",
+     "path": "/tags/0",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/tags/1\" expects string but got number",
+     "component": "Item",
+     "path": "/tags/1",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "hand/004",
+   "schema": "hand",
+   "input": "root = Page(\"Title\", [Item(\"a\", 1, [], \"z\"), Item(\"b\", 1, [], 3), Item(\"c\", 1, [], null), Item(\"d\", 1, [], \"b\")])",
+   "names": [
+    "Page",
+    "Item",
+    "Box"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/kind\" expects one of [\"a\", \"b\", 3, null] but got \"z\"",
+     "component": "Item",
+     "path": "/kind",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "hand/005",
+   "schema": "hand",
+   "input": "root = Page(\"Title\", [Item(\"a\", 1, [], \"a\", null), Item(\"b\", 1, [], \"a\", \"yes\"), Item(\"c\", 1, [], \"a\", false, \"other\")])",
+   "names": [
+    "Page",
+    "Item",
+    "Box"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/c\" expects one of [\"fixed\"] but got \"other\"",
+     "component": "Item",
+     "path": "/c",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "hand/008",
+   "schema": "hand",
+   "input": "root = Page(\"Title\", [], {dark: true})",
+   "names": [
+    "Page",
+    "Item",
+    "Box"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/theme/color\"",
+     "component": "Page",
+     "path": "/theme/color",
+     "statementId": "root",
+     "hint": "Signature: Page(title*, items*, theme, tree, box) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "hand/009",
+   "schema": "hand",
+   "input": "root = Page(\"Title\", [], \"red\")",
+   "names": [
+    "Page",
+    "Item",
+    "Box"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/theme\" expects object but got string",
+     "component": "Page",
+     "path": "/theme",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "hand/013",
+   "schema": "hand",
+   "input": "root = Page(\"Title\", [], null, null, Box(\"zero\"))",
+   "names": [
+    "Page",
+    "Item",
+    "Box"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/b\" — signature: Box(0: string, b*: number, a)",
+     "component": "Box",
+     "path": "/b",
+     "statementId": "root",
+     "hint": "Signature: Box(0, b*, a) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "hand/014",
+   "schema": "hand",
+   "input": "root = Page(\"Title\", [], null, null, Box(0, \"one\", true))",
+   "names": [
+    "Page",
+    "Item",
+    "Box"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/0\" expects string but got number",
+     "component": "Box",
+     "path": "/0",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/b\" expects number but got string",
+     "component": "Box",
+     "path": "/b",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "hand/015",
+   "schema": "hand",
+   "input": "root = Page(\"Title\")",
+   "names": [
+    "Page",
+    "Item",
+    "Box"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/items\" — signature: Page(title*: string, items*: array, theme: object, tree: object, box: Box)",
+     "component": "Page",
+     "path": "/items",
+     "statementId": "root",
+     "hint": "Signature: Page(title*, items*, theme, tree, box) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "hand/016",
+   "schema": "hand",
+   "input": "root = Page()",
+   "names": [
+    "Page",
+    "Item",
+    "Box"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/title\" — signature: Page(title*: string, items*: array, theme: object, tree: object, box: Box)",
+     "component": "Page",
+     "path": "/title",
+     "statementId": "root",
+     "hint": "Signature: Page(title*, items*, theme, tree, box) — * marks required"
+    },
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/items\" — signature: Page(title*: string, items*: array, theme: object, tree: object, box: Box)",
+     "component": "Page",
+     "path": "/items",
+     "statementId": "root",
+     "hint": "Signature: Page(title*, items*, theme, tree, box) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "hand/018",
+   "schema": "hand",
+   "input": "page = Page(\"fallback\", [])",
+   "names": [
+    "Page",
+    "Item",
+    "Box"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement. Rendering the first statement that calls the root component Page",
+     "component": "Page",
+     "statementId": "page",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "name": "noprops/003",
+   "schema": "noprops",
+   "input": "root = A(\"x\", @Custom())",
+   "names": [],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/id\" — signature: Custom(id*: number)",
+     "component": "Custom",
+     "path": "/id",
+     "statementId": "root",
+     "hint": "Signature: Custom(type, params) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "noprops/006",
+   "schema": "noprops",
+   "input": "root = A(\"x\", null, [OpenUrl(\"as component\"), Custom(1), ActionExpression()])",
+   "names": [],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "unknown-component",
+     "message": "Unknown component \"ActionExpression\" — not found in catalog or builtins. Available components: A, B",
+     "component": "ActionExpression",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/kids/0\" expects B but got string",
+     "component": "A",
+     "path": "/kids/0",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "noprops/007",
+   "schema": "noprops",
+   "input": "a = A(\"fallback\")",
+   "names": [],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement. Rendering the first statement that calls the root component A",
+     "component": "A",
+     "statementId": "a",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "name": "empty/001",
+   "schema": "empty",
+   "input": "root = Anything(\"x\")",
+   "names": [],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "unknown-component",
+     "message": "Unknown component \"Anything\" — not found in catalog or builtins",
+     "component": "Anything",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "empty/002",
+   "schema": "empty",
+   "input": "root = \"x\"",
+   "names": [],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "root does not evaluate to a component",
+     "component": "",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "empty/003",
+   "schema": "empty",
+   "input": "a = 1\nb = [a, a]",
+   "names": [],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement",
+     "component": ""
+    }
+   ]
+  },
+  {
+   "name": "empty/004",
+   "schema": "empty",
+   "input": "$s = {k: 1}\nq = Query(\"t\", {a: $s})",
+   "names": [],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement",
+     "component": ""
+    }
+   ]
+  },
+  {
+   "name": "rootless/002",
+   "schema": "rootless",
+   "input": "a = A(\"x\")",
+   "names": [
+    "A"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement",
+     "component": ""
+    }
+   ]
+  },
+  {
+   "name": "rootless/003",
+   "schema": "rootless",
+   "input": "root = B()",
+   "names": [
+    "A"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "unknown-component",
+     "message": "Unknown component \"B\" — not found in catalog or builtins. Available components: A",
+     "component": "B",
+     "statementId": "root",
+     "hint": "Available components: A"
+    }
+   ]
+  },
+  {
+   "name": "rootless/004",
+   "schema": "rootless",
+   "input": "root = A(1, 2)",
+   "names": [
+    "A"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/x\" expects string but got number",
+     "component": "A",
+     "path": "/x",
+     "statementId": "root"
+    },
+    {
+     "source": "parser",
+     "code": "excess-args",
+     "message": "A takes 1 arg(s), got 2 (1 excess dropped)",
+     "component": "A",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "video/002",
+   "schema": "video",
+   "input": "root = Video(\"Bad\", [TitleScene(\"Short\"), Nope(), \"string\"])",
+   "names": [
+    "Video",
+    "Scene",
+    "Transition",
+    "Picture",
+    "Image",
+    "VideoClip",
+    "Box",
+    "Rect",
+    "Circle",
+    "Ellipse",
+    "Line",
+    "Path",
+    "Text",
+    "Counter",
+    "Group",
+    "Svg",
+    "Shader",
+    "LinearGradient",
+    "RadialGradient",
+    "Stroke",
+    "Animate",
+    "Loop",
+    "Keyframes",
+    "Key",
+    "FadeIn",
+    "FadeOut",
+    "SlideIn",
+    "KenBurns",
+    "Opacity",
+    "Move",
+    "Scale",
+    "Rotate",
+    "Blur",
+    "Shadow",
+    "Blend",
+    "Grade",
+    "ClipTo",
+    "MaskTo",
+    "Show",
+    "Attr",
+    "Spring",
+    "Bezier",
+    "Audio",
+    "TitleScene",
+    "ActorScene",
+    "Arrow",
+    "StepsScene",
+    "Step",
+    "CompareScene",
+    "Side",
+    "FactScene",
+    "QuizScene",
+    "RecapScene"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/emoji\" — signature: TitleScene(title*: string, emoji*: string, narration*: string, theme: \"sky\"|\"forest\"|\"ocean\"|\"space\"|\"sunset\"|\"candy\")",
+     "component": "TitleScene",
+     "path": "/emoji",
+     "statementId": "root",
+     "hint": "Signature: TitleScene(title*, emoji*, narration*, theme) — * marks required"
+    },
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/narration\" — signature: TitleScene(title*: string, emoji*: string, narration*: string, theme: \"sky\"|\"forest\"|\"ocean\"|\"space\"|\"sunset\"|\"candy\")",
+     "component": "TitleScene",
+     "path": "/narration",
+     "statementId": "root",
+     "hint": "Signature: TitleScene(title*, emoji*, narration*, theme) — * marks required"
+    },
+    {
+     "source": "parser",
+     "code": "unknown-component",
+     "message": "Unknown component \"Nope\" — not found in catalog or builtins. Available components: Video, Scene, Picture, Animate, Spring, Bezier, Loop, Keyframes, Key, FadeIn, FadeOut, SlideIn, KenBurns, Opacity, Move, Scale, Rotate, Blur, Shadow, Blend, Grade, ClipTo, Rect, LinearGradient, RadialGradient, MaskTo, Image, Show, Attr, Box, VideoClip, Circle, Stroke, Ellipse, Line, Path, Text, Counter, Group, Svg, Shader, Transition, Audio, TitleScene, ActorScene, Arrow, StepsScene, Step, CompareScene, Side, FactScene, QuizScene, RecapScene",
+     "component": "Nope",
+     "statementId": "root",
+     "hint": "Available components: Video, Scene, Transition, Picture, Image, VideoClip, Box, Rect, Circle, Ellipse, Line, Path, Text, Counter, Group, Svg, Shader, LinearGradient, RadialGradient, Stroke, Animate, Loop, Keyframes, Key, FadeIn, FadeOut, SlideIn, KenBurns, Opacity, Move, Scale, Rotate, Blur, Shadow, Blend, Grade, ClipTo, MaskTo, Show, Attr, Spring, Bezier, Audio, TitleScene, ActorScene, Arrow, StepsScene, Step, CompareScene, Side, FactScene, QuizScene, RecapScene"
+    },
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/scenes/0\" expects Scene | TitleScene | ActorScene | StepsScene | CompareScene | FactScene | QuizScene | RecapScene but got string",
+     "component": "Video",
+     "path": "/scenes/0",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "video/003",
+   "schema": "video",
+   "input": "intro = TitleScene(\"No root\", \"🐦\", \"n\", \"sky\")",
+   "names": [
+    "Video",
+    "Scene",
+    "Transition",
+    "Picture",
+    "Image",
+    "VideoClip",
+    "Box",
+    "Rect",
+    "Circle",
+    "Ellipse",
+    "Line",
+    "Path",
+    "Text",
+    "Counter",
+    "Group",
+    "Svg",
+    "Shader",
+    "LinearGradient",
+    "RadialGradient",
+    "Stroke",
+    "Animate",
+    "Loop",
+    "Keyframes",
+    "Key",
+    "FadeIn",
+    "FadeOut",
+    "SlideIn",
+    "KenBurns",
+    "Opacity",
+    "Move",
+    "Scale",
+    "Rotate",
+    "Blur",
+    "Shadow",
+    "Blend",
+    "Grade",
+    "ClipTo",
+    "MaskTo",
+    "Show",
+    "Attr",
+    "Spring",
+    "Bezier",
+    "Audio",
+    "TitleScene",
+    "ActorScene",
+    "Arrow",
+    "StepsScene",
+    "Step",
+    "CompareScene",
+    "Side",
+    "FactScene",
+    "QuizScene",
+    "RecapScene"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "no-root",
+     "message": "No root statement, and no statement calls the root component Video",
+     "component": "Video"
+    }
+   ]
+  },
+  {
+   "name": "video/004",
+   "schema": "video",
+   "input": "root = Video()",
+   "names": [
+    "Video",
+    "Scene",
+    "Transition",
+    "Picture",
+    "Image",
+    "VideoClip",
+    "Box",
+    "Rect",
+    "Circle",
+    "Ellipse",
+    "Line",
+    "Path",
+    "Text",
+    "Counter",
+    "Group",
+    "Svg",
+    "Shader",
+    "LinearGradient",
+    "RadialGradient",
+    "Stroke",
+    "Animate",
+    "Loop",
+    "Keyframes",
+    "Key",
+    "FadeIn",
+    "FadeOut",
+    "SlideIn",
+    "KenBurns",
+    "Opacity",
+    "Move",
+    "Scale",
+    "Rotate",
+    "Blur",
+    "Shadow",
+    "Blend",
+    "Grade",
+    "ClipTo",
+    "MaskTo",
+    "Show",
+    "Attr",
+    "Spring",
+    "Bezier",
+    "Audio",
+    "TitleScene",
+    "ActorScene",
+    "Arrow",
+    "StepsScene",
+    "Step",
+    "CompareScene",
+    "Side",
+    "FactScene",
+    "QuizScene",
+    "RecapScene"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/title\" — signature: Video(title*: string, scenes*: array, style: string, audio: array)",
+     "component": "Video",
+     "path": "/title",
+     "statementId": "root",
+     "hint": "Signature: Video(title*, scenes*, style, audio) — * marks required"
+    },
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/scenes\" — signature: Video(title*: string, scenes*: array, style: string, audio: array)",
+     "component": "Video",
+     "path": "/scenes",
+     "statementId": "root",
+     "hint": "Signature: Video(title*, scenes*, style, audio) — * marks required"
+    }
+   ]
+  },
+  {
+   "name": "video/why-is-the-ocean-salty.controls.openui",
+   "schema": "video",
+   "input": "root = Studio(\"Your 7-scene film on why the ocean is salty is ready.\", [words, title, colour, camera], [s1, s2, s3, s4])\nwords = Group(\"Words\", [TextInput(\"Headline\", $headline), TextInput(\"Closing line\", $closing, true)])\ntitle = Group(\"Title\", [Choice(\"Font\", $titleFont, [\"Didot\", \"Georgia\", \"Avenir Next\", \"Helvetica Neue\", \"Futura\", \"Baskerville\", \"Menlo\"]), Slider(\"Size\", $titleSize, 80, 180, 4, \"px\")])\ncolour = Group(\"Colour\", [Color(\"Text\", $textColor, [\"#ffffff\", \"#f0f9ff\", \"#fef3c7\", \"#e0f2fe\", \"#ccfbf1\"]), Color(\"Accent\", $accent, [\"#67e8f9\", \"#5eead4\", \"#7dd3fc\", \"#fcd34d\", \"#fdba74\"])])\ncamera = Group(\"Camera\", [Slider(\"Zoom\", $zoom, 1, 1.4, 0.02, \"x\")])\ns1 = Suggestion(\"Add a Dead Sea scene\", \"Add a scene about the Dead Sea and why it is so much saltier than the ocean\")\ns2 = Suggestion(\"Open underwater\", \"Replace the opening shot with a view looking up at the sea surface from underwater\")\ns3 = Suggestion(\"Make it for kids\", \"Rewrite the narration and captions in a playful tone for young children\")\ns4 = Suggestion(\"Cut to 30 seconds\", \"Shorten the film to about 30 seconds, keeping only rain, rivers and the sun\")\n",
+   "names": [
+    "Video",
+    "Scene",
+    "Transition",
+    "Picture",
+    "Image",
+    "VideoClip",
+    "Box",
+    "Rect",
+    "Circle",
+    "Ellipse",
+    "Line",
+    "Path",
+    "Text",
+    "Counter",
+    "Group",
+    "Svg",
+    "Shader",
+    "LinearGradient",
+    "RadialGradient",
+    "Stroke",
+    "Animate",
+    "Loop",
+    "Keyframes",
+    "Key",
+    "FadeIn",
+    "FadeOut",
+    "SlideIn",
+    "KenBurns",
+    "Opacity",
+    "Move",
+    "Scale",
+    "Rotate",
+    "Blur",
+    "Shadow",
+    "Blend",
+    "Grade",
+    "ClipTo",
+    "MaskTo",
+    "Show",
+    "Attr",
+    "Spring",
+    "Bezier",
+    "Audio",
+    "TitleScene",
+    "ActorScene",
+    "Arrow",
+    "StepsScene",
+    "Step",
+    "CompareScene",
+    "Side",
+    "FactScene",
+    "QuizScene",
+    "RecapScene"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "unknown-component",
+     "message": "Unknown component \"Studio\" — not found in catalog or builtins. Available components: Video, Scene, Picture, Animate, Spring, Bezier, Loop, Keyframes, Key, FadeIn, FadeOut, SlideIn, KenBurns, Opacity, Move, Scale, Rotate, Blur, Shadow, Blend, Grade, ClipTo, Rect, LinearGradient, RadialGradient, MaskTo, Image, Show, Attr, Box, VideoClip, Circle, Stroke, Ellipse, Line, Path, Text, Counter, Group, Svg, Shader, Transition, Audio, TitleScene, ActorScene, Arrow, StepsScene, Step, CompareScene, Side, FactScene, QuizScene, RecapScene",
+     "component": "Studio",
+     "statementId": "root",
+     "hint": "Available components: Video, Scene, Transition, Picture, Image, VideoClip, Box, Rect, Circle, Ellipse, Line, Path, Text, Counter, Group, Svg, Shader, LinearGradient, RadialGradient, Stroke, Animate, Loop, Keyframes, Key, FadeIn, FadeOut, SlideIn, KenBurns, Opacity, Move, Scale, Rotate, Blur, Shadow, Blend, Grade, ClipTo, MaskTo, Show, Attr, Spring, Bezier, Audio, TitleScene, ActorScene, Arrow, StepsScene, Step, CompareScene, Side, FactScene, QuizScene, RecapScene"
+    }
+   ]
+  },
+  {
+   "name": "expr/274",
+   "schema": "expr",
+   "input": "$n = 5\n$s = \"hi\"\n$z = 0\n$nul = null\n$arr = [3, 1, 2]\n$obj = {a: 1, b: {c: [1, 2, 3]}, \"key with space\": \"v\"}\n$rows = [{name: \"b\", score: 2, tag: \"x\"}, {name: \"a\", score: 10, tag: \"y\"}, {name: \"c\", score: null}, {name: \"B\", score: \"7\"}]\nq = Query(\"t\", {}, {rows: [{n: 1, s: \"one\"}, {n: 2, s: \"two\"}], total: 2})\nm = Mutation(\"t\", {})\nplain = {x: 1, list: [\"a\", \"b\"]}\nroot = R(@Percent())",
+   "names": [
+    "R",
+    "Leaf"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "missing-required",
+     "message": "missing required field \"/part\" — signature: Percent(part*: number, total*: number)",
+     "component": "Percent",
+     "path": "/part",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "expr/275",
+   "schema": "expr",
+   "input": "$n = 5\n$s = \"hi\"\n$z = 0\n$nul = null\n$arr = [3, 1, 2]\n$obj = {a: 1, b: {c: [1, 2, 3]}, \"key with space\": \"v\"}\n$rows = [{name: \"b\", score: 2, tag: \"x\"}, {name: \"a\", score: 10, tag: \"y\"}, {name: \"c\", score: null}, {name: \"B\", score: \"7\"}]\nq = Query(\"t\", {}, {rows: [{n: 1, s: \"one\"}, {n: 2, s: \"two\"}], total: 2})\nm = Mutation(\"t\", {})\nplain = {x: 1, list: [\"a\", \"b\"]}\nroot = R(@Percent(\"x\"))",
+   "names": [
+    "R",
+    "Leaf"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/part\" expects number but got string",
+     "component": "Percent",
+     "path": "/part",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "expr/281",
+   "schema": "expr",
+   "input": "$n = 5\n$s = \"hi\"\n$z = 0\n$nul = null\n$arr = [3, 1, 2]\n$obj = {a: 1, b: {c: [1, 2, 3]}, \"key with space\": \"v\"}\n$rows = [{name: \"b\", score: 2, tag: \"x\"}, {name: \"a\", score: 10, tag: \"y\"}, {name: \"c\", score: null}, {name: \"B\", score: \"7\"}]\nq = Query(\"t\", {}, {rows: [{n: 1, s: \"one\"}, {n: 2, s: \"two\"}], total: 2})\nm = Mutation(\"t\", {})\nplain = {x: 1, list: [\"a\", \"b\"]}\nroot = R(@Label(5))",
+   "names": [
+    "R",
+    "Leaf"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "type-mismatch",
+     "message": "field \"/name\" expects string but got number",
+     "component": "Label",
+     "path": "/name",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "expr/282",
+   "schema": "expr",
+   "input": "$n = 5\n$s = \"hi\"\n$z = 0\n$nul = null\n$arr = [3, 1, 2]\n$obj = {a: 1, b: {c: [1, 2, 3]}, \"key with space\": \"v\"}\n$rows = [{name: \"b\", score: 2, tag: \"x\"}, {name: \"a\", score: 10, tag: \"y\"}, {name: \"c\", score: null}, {name: \"B\", score: \"7\"}]\nq = Query(\"t\", {}, {rows: [{n: 1, s: \"one\"}, {n: 2, s: \"two\"}], total: 2})\nm = Mutation(\"t\", {})\nplain = {x: 1, list: [\"a\", \"b\"]}\nroot = R(@Nope(1))",
+   "names": [
+    "R",
+    "Leaf"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "unknown-function",
+     "message": "Unknown function \"@Nope\": not a built-in or action step. The call evaluates to null",
+     "component": "Nope",
+     "statementId": "root"
+    }
+   ]
+  },
+  {
+   "name": "expr/461",
+   "schema": "expr",
+   "input": "$n = 5\n$s = \"hi\"\n$z = 0\n$nul = null\n$arr = [3, 1, 2]\n$obj = {a: 1, b: {c: [1, 2, 3]}, \"key with space\": \"v\"}\n$rows = [{name: \"b\", score: 2, tag: \"x\"}, {name: \"a\", score: 10, tag: \"y\"}, {name: \"c\", score: null}, {name: \"B\", score: \"7\"}]\nq = Query(\"t\", {}, {rows: [{n: 1, s: \"one\"}, {n: 2, s: \"two\"}], total: 2})\nm = Mutation(\"t\", {})\nplain = {x: 1, list: [\"a\", \"b\"]}\nroot = R(f(1)(2))",
+   "names": [
+    "R",
+    "Leaf"
+   ],
+   "errors": [
+    {
+     "source": "parser",
+     "code": "excess-args",
+     "message": "R takes 2 arg(s), got 3 (1 excess dropped)",
+     "component": "R",
+     "statementId": "root"
+    }
+   ]
+  }
+ ]
+}

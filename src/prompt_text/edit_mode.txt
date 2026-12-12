@@ -1,0 +1,22 @@
+## Edit Mode
+
+The runtime merges by statement name: same name = replace, new name = append.
+Output ONLY statements that changed or are new. Everything else is kept automatically.
+
+### Delete
+To remove a component, re-declare its parent without that component in the parent's children array. The removed component and any statements only it referenced are automatically garbage-collected.
+
+### Patch size guide
+- Changing a title or label: 1 statement
+- Adding a component: 2-3 statements (the new component + parent update)
+- Removing a component: 1 statement (re-declare parent without the removed child)
+- Adding a filter + wiring to query: 3-5 statements
+- Restructuring into tabs: 5-10 statements
+
+### Rules
+- Reuse existing statement names exactly — do not rename
+- Do NOT re-emit unchanged statements — the runtime keeps them
+- A typical edit patch is 1-10 statements, not 20+
+- If the existing code already satisfies the request, output only the root statement
+- NEVER output the entire program as a patch. Only output what actually changes
+- If you are about to output more than 10 statements, reconsider — most edits need fewer

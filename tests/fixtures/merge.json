@@ -1,0 +1,238 @@
+{
+ "cases": [
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "header = Text(\"New title\")",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"New title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\""
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "c = Text(\"c\")\nlist = Card([a, b, c])",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b, c])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\nc = Text(\"c\")"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "list = Card([a])",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a])\na = Text(\"a\")\n$filter = \"all\""
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "b = null",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\n$filter = \"all\""
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "root = null",
+   "rootId": null,
+   "merged": "header = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "$filter = \"open\"\n$new = 1",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"open\"\n$new = 1"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "$filter = null",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "orphan = Text(\"never referenced\")",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\""
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "root = Stack([header, list, Text(data.rows)])",
+   "rootId": null,
+   "merged": "root = Stack([header, list, Text(data.rows)])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "m = Mutation(\"save\", {})\nheader = Button(\"Save\", @Run(m))",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Button(\"Save\", @Run(m))\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\nm = Mutation(\"save\", {})"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "   \n  ",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "not a statement",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})"
+  },
+  {
+   "existing": "",
+   "patch": "root = Stack([])\nx = Text(\"x\")",
+   "rootId": null,
+   "merged": "root = Stack([])\nx = Text(\"x\")"
+  },
+  {
+   "existing": "",
+   "patch": "",
+   "rootId": null,
+   "merged": ""
+  },
+  {
+   "existing": "not code",
+   "patch": "root = Stack([])",
+   "rootId": null,
+   "merged": "root = Stack([])"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "```openui\nheader = Text(\"fenced patch\")\n```",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"fenced patch\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\""
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "Here is the change:\n```\nheader = Text(\"prose and fence\")\n```\nDone.",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"prose and fence\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\""
+  },
+  {
+   "existing": "```openui\nroot = Stack([a])\na = Text(\"a\")\n```",
+   "patch": "a = Text(\"b\")",
+   "rootId": null,
+   "merged": "root = Stack([a])\na = Text(\"b\")"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "// comment\nheader = Text(\"after comment\") // trailing",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"after comment\") // trailing\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\""
+  },
+  {
+   "existing": "a = Text(\"no root\")\nb = Text(\"b\")",
+   "patch": "c = Text(\"c\")\na = null",
+   "rootId": null,
+   "merged": "b = Text(\"b\")\nc = Text(\"c\")"
+  },
+  {
+   "existing": "main = Stack([a, b])\na = Text(\"a\")\nb = Text(\"b\")",
+   "patch": "main = Stack([a])",
+   "rootId": null,
+   "merged": "main = Stack([a])\na = Text(\"a\")\nb = Text(\"b\")"
+  },
+  {
+   "existing": "main = Stack([a, b])\na = Text(\"a\")\nb = Text(\"b\")",
+   "patch": "main = Stack([a])",
+   "rootId": "main",
+   "merged": "main = Stack([a])\na = Text(\"a\")"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "header = Text(\"x\")",
+   "rootId": "list",
+   "merged": "list = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\""
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "header = Text(\"x\")",
+   "rootId": "nope",
+   "merged": "root = Stack([header, list])\nheader = Text(\"x\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})"
+  },
+  {
+   "existing": "root = Stack([a])\na = Text(\"a\")\na = Text(\"dup\")",
+   "patch": "b = Text(\"b\")\nroot = Stack([a, b])",
+   "rootId": null,
+   "merged": "root = Stack([a, b])\na = Text(\"dup\")\nb = Text(\"b\")"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "header = Text(\"one\")\nheader = Text(\"two\")",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"two\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\""
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "header = Text(\"multi\",\n  \"l\",\n  700)",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"multi\",\n  \"l\",\n  700)\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\""
+  },
+  {
+   "existing": "root = Stack([\n  a,\n  b\n])\na = Text(\"a\")\nb = Text(\"b\")",
+   "patch": "b = Text(\"B\")",
+   "rootId": null,
+   "merged": "root = Stack([\n  a,\n  b\n])\na = Text(\"a\")\nb = Text(\"B\")"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "list = Card([a, b",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\""
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "header = Text(\"unterminated",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"unterminated\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\""
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "a = b\nb = a",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = b\nb = a\n$filter = \"all\""
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "root = Stack([x.y, z[0], w ? p : q])\nx = {y: 1}\nz = [1]\nw = true\np = Text(\"p\")\nq = Text(\"q\")",
+   "rootId": null,
+   "merged": "root = Stack([x.y, z[0], w ? p : q])\n$filter = \"all\"\nx = {y: 1}\nz = [1]\nw = true\np = Text(\"p\")\nq = Text(\"q\")"
+  },
+  {
+   "existing": "  root = Stack([a])  \n\n\n  a = Text(\"spaces\")   ",
+   "patch": "  a = Text(\"trimmed\")  ",
+   "rootId": null,
+   "merged": "root = Stack([a])\na = Text(\"trimmed\")"
+  },
+  {
+   "existing": "root = Stack([a])\r\na = Text(\"crlf\")\r\n",
+   "patch": "a = Text(\"new\")\r\n",
+   "rootId": null,
+   "merged": "root = Stack([a])\na = Text(\"new\")"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "$filter = \"x\"\ndata = null",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"x\""
+  },
+  {
+   "existing": "root = R($a)\n$a = 1\n$b = 2\nq = Query(\"t\", {})\nm = Mutation(\"t\", {})",
+   "patch": "x = 1",
+   "rootId": null,
+   "merged": "root = R($a)\n$a = 1\n$b = 2"
+  },
+  {
+   "existing": "root = Stack([@Each(rows, \"r\", Text(r.name))])\nrows = [{name: \"a\"}]\nr = Text(\"shadowed name\")",
+   "patch": "rows = []",
+   "rootId": null,
+   "merged": "root = Stack([@Each(rows, \"r\", Text(r.name))])\nrows = []\nr = Text(\"shadowed name\")"
+  },
+  {
+   "existing": "root = Stack([header, list])\nheader = Text(\"Title\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\"\ndata = Query(\"items\", {f: $filter}, {rows: []})",
+   "patch": "header = Text(\"emoji 🐦 \\\" quote\")",
+   "rootId": null,
+   "merged": "root = Stack([header, list])\nheader = Text(\"emoji 🐦 \\\" quote\")\nlist = Card([a, b])\na = Text(\"a\")\nb = Text(\"b\")\n$filter = \"all\""
+  }
+ ]
+}

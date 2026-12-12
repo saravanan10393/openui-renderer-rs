@@ -1,0 +1,2353 @@
+{
+ "ui": {
+  "spec": {
+   "root": "Stack",
+   "components": {
+    "Stack": {
+     "signature": "Stack(children: (Card | Text | Button | Input | Select | Table | Chart | Tag)[], direction?: \"row\" | \"column\", gap?: \"s\" | \"m\" | \"l\")",
+     "description": "Lays children out in a row or column"
+    },
+    "Card": {
+     "signature": "Card(children: (Text | Button | Input | Select | Table | Chart | Tag)[], title?: string, fill?: string | Grad)",
+     "description": "A card"
+    },
+    "Text": {
+     "signature": "Text(text: string, size?: \"s\" | \"m\" | \"l\", weight?: number)",
+     "description": "A line of text"
+    },
+    "Grad": {
+     "signature": "Grad(from: string, to: string)",
+     "description": ""
+    },
+    "Button": {
+     "signature": "Button(label: string, action?: ActionExpression, variant?: \"primary\" | \"ghost\", share?: @Copy | @OpenUrl)",
+     "description": "A button"
+    },
+    "Input": {
+     "signature": "Input(name: string, value?: $binding<string>, placeholder?: string)",
+     "description": "A text field"
+    },
+    "SelectItem": {
+     "signature": "SelectItem(value: string, label: string)",
+     "description": ""
+    },
+    "Select": {
+     "signature": "Select(name: string, items: SelectItem[], value?: $binding<string>)",
+     "description": "A dropdown"
+    },
+    "Col": {
+     "signature": "Col(header: string, values: any[])",
+     "description": "A table column"
+    },
+    "Table": {
+     "signature": "Table(columns: Col[], caption?: string)",
+     "description": "A table"
+    },
+    "Series": {
+     "signature": "Series(name: string, values: number[])",
+     "description": ""
+    },
+    "Chart": {
+     "signature": "Chart(labels: string[], series: Series[], format?: Format, kind?: \"bar\")",
+     "description": "A chart"
+    },
+    "Tag": {
+     "signature": "Tag(label: string, meta?: {id: number, note?: string}, scores?: Record<string, number>, count?: number, sizes?: \"s\" | \"m\"[], extra?: any, on?: boolean)",
+     "description": "A tag with data"
+    }
+   },
+   "componentGroups": [
+    {
+     "name": "Layout",
+     "components": [
+      "Stack",
+      "Card"
+     ],
+     "notes": [
+      "- Stack is the root."
+     ]
+    },
+    {
+     "name": "Content",
+     "components": [
+      "Text",
+      "Tag",
+      "Missing",
+      "Table",
+      "Col"
+     ]
+    }
+   ],
+   "functions": {
+    "Percent": {
+     "signature": "Percent(part: number, total?: number) → string",
+     "description": "A share as a percentage"
+    },
+    "Fail": {
+     "signature": "Fail() → string",
+     "description": ""
+    },
+    "Wrong": {
+     "signature": "Wrong() → string",
+     "description": "Returns the wrong type"
+    },
+    "Label": {
+     "signature": "Label(name: string, upper?: boolean)",
+     "description": "A label"
+    }
+   },
+   "actions": {
+    "Copy": {
+     "signature": "Copy(text: string, format?: \"plain\" | \"rich\")",
+     "description": "Copy text to the clipboard"
+    },
+    "Track": {
+     "signature": "Track(event: string, data?: any)",
+     "description": ""
+    }
+   },
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "Stack": {
+      "$ref": "#/$defs/Stack"
+     },
+     "Card": {
+      "$ref": "#/$defs/Card"
+     },
+     "Text": {
+      "$ref": "#/$defs/Text"
+     },
+     "Grad": {
+      "$ref": "#/$defs/Grad"
+     },
+     "Button": {
+      "$ref": "#/$defs/Button"
+     },
+     "Input": {
+      "$ref": "#/$defs/Input"
+     },
+     "SelectItem": {
+      "$ref": "#/$defs/SelectItem"
+     },
+     "Select": {
+      "$ref": "#/$defs/Select"
+     },
+     "Col": {
+      "$ref": "#/$defs/Col"
+     },
+     "Table": {
+      "$ref": "#/$defs/Table"
+     },
+     "Series": {
+      "$ref": "#/$defs/Series"
+     },
+     "Chart": {
+      "$ref": "#/$defs/Chart"
+     },
+     "Tag": {
+      "$ref": "#/$defs/Tag"
+     }
+    },
+    "required": [
+     "Stack",
+     "Card",
+     "Text",
+     "Grad",
+     "Button",
+     "Input",
+     "SelectItem",
+     "Select",
+     "Col",
+     "Table",
+     "Series",
+     "Chart",
+     "Tag"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+     "Stack": {
+      "type": "object",
+      "properties": {
+       "children": {
+        "type": "array",
+        "items": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Card"
+          },
+          {
+           "$ref": "#/$defs/Text"
+          },
+          {
+           "$ref": "#/$defs/Button"
+          },
+          {
+           "$ref": "#/$defs/Input"
+          },
+          {
+           "$ref": "#/$defs/Select"
+          },
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "$ref": "#/$defs/Chart"
+          },
+          {
+           "$ref": "#/$defs/Tag"
+          }
+         ]
+        }
+       },
+       "direction": {
+        "type": "string",
+        "enum": [
+         "row",
+         "column"
+        ]
+       },
+       "gap": {
+        "default": "m",
+        "type": "string",
+        "enum": [
+         "s",
+         "m",
+         "l"
+        ]
+       }
+      },
+      "required": [
+       "children",
+       "gap"
+      ],
+      "additionalProperties": false,
+      "description": "Lays children out in a row or column"
+     },
+     "Card": {
+      "type": "object",
+      "properties": {
+       "children": {
+        "type": "array",
+        "items": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/Text"
+          },
+          {
+           "$ref": "#/$defs/Button"
+          },
+          {
+           "$ref": "#/$defs/Input"
+          },
+          {
+           "$ref": "#/$defs/Select"
+          },
+          {
+           "$ref": "#/$defs/Table"
+          },
+          {
+           "$ref": "#/$defs/Chart"
+          },
+          {
+           "$ref": "#/$defs/Tag"
+          }
+         ]
+        }
+       },
+       "title": {
+        "type": "string"
+       },
+       "fill": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "$ref": "#/$defs/Grad"
+         }
+        ]
+       }
+      },
+      "required": [
+       "children"
+      ],
+      "additionalProperties": false,
+      "description": "A card"
+     },
+     "Text": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "size": {
+        "type": "string",
+        "enum": [
+         "s",
+         "m",
+         "l"
+        ]
+       },
+       "weight": {
+        "default": 400,
+        "type": "number"
+       }
+      },
+      "required": [
+       "text",
+       "weight"
+      ],
+      "additionalProperties": false,
+      "description": "A line of text"
+     },
+     "Button": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "action": {
+        "$ref": "#/$defs/ActionExpression"
+       },
+       "variant": {
+        "type": "string",
+        "enum": [
+         "primary",
+         "ghost"
+        ]
+       },
+       "share": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/Copy"
+         },
+         {
+          "$ref": "#/$defs/OpenUrl"
+         }
+        ]
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false,
+      "description": "A button"
+     },
+     "ActionExpression": {
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "const": "open_url"
+         },
+         "url": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "type",
+         "url"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "const": "continue_conversation"
+         },
+         "context": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "type"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string"
+         },
+         "params": {
+          "type": "object",
+          "propertyNames": {
+           "type": "string"
+          },
+          "additionalProperties": {}
+         }
+        },
+        "required": [
+         "type"
+        ],
+        "additionalProperties": false
+       }
+      ]
+     },
+     "Copy": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "const": "Copy"
+       },
+       "params": {
+        "type": "object",
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "format": {
+          "default": "plain",
+          "type": "string",
+          "enum": [
+           "plain",
+           "rich"
+          ]
+         }
+        },
+        "required": [
+         "text",
+         "format"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "params"
+      ],
+      "additionalProperties": false
+     },
+     "OpenUrl": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "const": "open_url"
+       },
+       "url": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type",
+       "url"
+      ],
+      "additionalProperties": false
+     },
+     "Input": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "value": {
+        "type": "string"
+       },
+       "placeholder": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "additionalProperties": false,
+      "description": "A text field"
+     },
+     "Select": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "items": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/SelectItem"
+        }
+       },
+       "value": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "items"
+      ],
+      "additionalProperties": false,
+      "description": "A dropdown"
+     },
+     "SelectItem": {
+      "type": "object",
+      "properties": {
+       "value": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "value",
+       "label"
+      ],
+      "additionalProperties": false
+     },
+     "Table": {
+      "type": "object",
+      "properties": {
+       "columns": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Col"
+        }
+       },
+       "caption": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "columns",
+       "caption"
+      ],
+      "additionalProperties": false,
+      "description": "A table"
+     },
+     "Col": {
+      "type": "object",
+      "properties": {
+       "header": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {}
+       }
+      },
+      "required": [
+       "header",
+       "values"
+      ],
+      "additionalProperties": false,
+      "description": "A table column"
+     },
+     "Chart": {
+      "type": "object",
+      "properties": {
+       "labels": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "series": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Series"
+        }
+       },
+       "format": {
+        "$ref": "#/$defs/Format"
+       },
+       "kind": {
+        "type": "string",
+        "const": "bar"
+       }
+      },
+      "required": [
+       "labels",
+       "series"
+      ],
+      "additionalProperties": false,
+      "description": "A chart"
+     },
+     "Series": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      },
+      "required": [
+       "name",
+       "values"
+      ],
+      "additionalProperties": false
+     },
+     "Format": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "enum": [
+         "number",
+         "percent"
+        ]
+       },
+       "digits": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "kind"
+      ],
+      "additionalProperties": false
+     },
+     "Tag": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "meta": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "number"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id"
+        ],
+        "additionalProperties": false
+       },
+       "scores": {
+        "type": "object",
+        "propertyNames": {
+         "type": "string"
+        },
+        "additionalProperties": {
+         "type": "number"
+        }
+       },
+       "count": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+       },
+       "sizes": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "enum": [
+          "s",
+          "m"
+         ]
+        }
+       },
+       "extra": {},
+       "on": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false,
+      "description": "A tag with data"
+     },
+     "Grad": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "functions": {
+     "Percent": {
+      "description": "A share as a percentage",
+      "params": {
+       "type": "object",
+       "properties": {
+        "part": {
+         "type": "number"
+        },
+        "total": {
+         "default": 100,
+         "type": "number"
+        }
+       },
+       "required": [
+        "part",
+        "total"
+       ],
+       "additionalProperties": false
+      },
+      "returns": {
+       "type": "string"
+      }
+     },
+     "Fail": {
+      "description": "",
+      "params": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      },
+      "returns": {
+       "type": "string"
+      }
+     },
+     "Wrong": {
+      "description": "Returns the wrong type",
+      "params": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      },
+      "returns": {
+       "type": "string"
+      }
+     },
+     "Label": {
+      "description": "A label",
+      "params": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "upper": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "name"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "actions": {
+     "Copy": {
+      "description": "Copy text to the clipboard",
+      "params": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        },
+        "format": {
+         "default": "plain",
+         "type": "string",
+         "enum": [
+          "plain",
+          "rich"
+         ]
+        }
+       },
+       "required": [
+        "text",
+        "format"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "Track": {
+      "description": "",
+      "params": {
+       "type": "object",
+       "properties": {
+        "event": {
+         "type": "string"
+        },
+        "data": {}
+       },
+       "required": [
+        "event"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   }
+  },
+  "schema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "Stack": {
+     "$ref": "#/$defs/Stack"
+    },
+    "Card": {
+     "$ref": "#/$defs/Card"
+    },
+    "Text": {
+     "$ref": "#/$defs/Text"
+    },
+    "Grad": {
+     "$ref": "#/$defs/Grad"
+    },
+    "Button": {
+     "$ref": "#/$defs/Button"
+    },
+    "Input": {
+     "$ref": "#/$defs/Input"
+    },
+    "SelectItem": {
+     "$ref": "#/$defs/SelectItem"
+    },
+    "Select": {
+     "$ref": "#/$defs/Select"
+    },
+    "Col": {
+     "$ref": "#/$defs/Col"
+    },
+    "Table": {
+     "$ref": "#/$defs/Table"
+    },
+    "Series": {
+     "$ref": "#/$defs/Series"
+    },
+    "Chart": {
+     "$ref": "#/$defs/Chart"
+    },
+    "Tag": {
+     "$ref": "#/$defs/Tag"
+    }
+   },
+   "required": [
+    "Stack",
+    "Card",
+    "Text",
+    "Grad",
+    "Button",
+    "Input",
+    "SelectItem",
+    "Select",
+    "Col",
+    "Table",
+    "Series",
+    "Chart",
+    "Tag"
+   ],
+   "additionalProperties": false,
+   "$defs": {
+    "Stack": {
+     "type": "object",
+     "properties": {
+      "children": {
+       "type": "array",
+       "items": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/Card"
+         },
+         {
+          "$ref": "#/$defs/Text"
+         },
+         {
+          "$ref": "#/$defs/Button"
+         },
+         {
+          "$ref": "#/$defs/Input"
+         },
+         {
+          "$ref": "#/$defs/Select"
+         },
+         {
+          "$ref": "#/$defs/Table"
+         },
+         {
+          "$ref": "#/$defs/Chart"
+         },
+         {
+          "$ref": "#/$defs/Tag"
+         }
+        ]
+       }
+      },
+      "direction": {
+       "type": "string",
+       "enum": [
+        "row",
+        "column"
+       ]
+      },
+      "gap": {
+       "default": "m",
+       "type": "string",
+       "enum": [
+        "s",
+        "m",
+        "l"
+       ]
+      }
+     },
+     "required": [
+      "children",
+      "gap"
+     ],
+     "additionalProperties": false,
+     "description": "Lays children out in a row or column"
+    },
+    "Card": {
+     "type": "object",
+     "properties": {
+      "children": {
+       "type": "array",
+       "items": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/Text"
+         },
+         {
+          "$ref": "#/$defs/Button"
+         },
+         {
+          "$ref": "#/$defs/Input"
+         },
+         {
+          "$ref": "#/$defs/Select"
+         },
+         {
+          "$ref": "#/$defs/Table"
+         },
+         {
+          "$ref": "#/$defs/Chart"
+         },
+         {
+          "$ref": "#/$defs/Tag"
+         }
+        ]
+       }
+      },
+      "title": {
+       "type": "string"
+      },
+      "fill": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "$ref": "#/$defs/Grad"
+        }
+       ]
+      }
+     },
+     "required": [
+      "children"
+     ],
+     "additionalProperties": false,
+     "description": "A card"
+    },
+    "Text": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "size": {
+       "type": "string",
+       "enum": [
+        "s",
+        "m",
+        "l"
+       ]
+      },
+      "weight": {
+       "default": 400,
+       "type": "number"
+      }
+     },
+     "required": [
+      "text",
+      "weight"
+     ],
+     "additionalProperties": false,
+     "description": "A line of text"
+    },
+    "Button": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "action": {
+       "$ref": "#/$defs/ActionExpression"
+      },
+      "variant": {
+       "type": "string",
+       "enum": [
+        "primary",
+        "ghost"
+       ]
+      },
+      "share": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/Copy"
+        },
+        {
+         "$ref": "#/$defs/OpenUrl"
+        }
+       ]
+      }
+     },
+     "required": [
+      "label"
+     ],
+     "additionalProperties": false,
+     "description": "A button"
+    },
+    "ActionExpression": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string",
+         "const": "open_url"
+        },
+        "url": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "type",
+        "url"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string",
+         "const": "continue_conversation"
+        },
+        "context": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "type"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string"
+        },
+        "params": {
+         "type": "object",
+         "propertyNames": {
+          "type": "string"
+         },
+         "additionalProperties": {}
+        }
+       },
+       "required": [
+        "type"
+       ],
+       "additionalProperties": false
+      }
+     ]
+    },
+    "Copy": {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "Copy"
+      },
+      "params": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        },
+        "format": {
+         "default": "plain",
+         "type": "string",
+         "enum": [
+          "plain",
+          "rich"
+         ]
+        }
+       },
+       "required": [
+        "text",
+        "format"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "type",
+      "params"
+     ],
+     "additionalProperties": false
+    },
+    "OpenUrl": {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "open_url"
+      },
+      "url": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "type",
+      "url"
+     ],
+     "additionalProperties": false
+    },
+    "Input": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "value": {
+       "type": "string"
+      },
+      "placeholder": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "name"
+     ],
+     "additionalProperties": false,
+     "description": "A text field"
+    },
+    "Select": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/SelectItem"
+       }
+      },
+      "value": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "items"
+     ],
+     "additionalProperties": false,
+     "description": "A dropdown"
+    },
+    "SelectItem": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": "string"
+      },
+      "label": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "value",
+      "label"
+     ],
+     "additionalProperties": false
+    },
+    "Table": {
+     "type": "object",
+     "properties": {
+      "columns": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/Col"
+       }
+      },
+      "caption": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "columns",
+      "caption"
+     ],
+     "additionalProperties": false,
+     "description": "A table"
+    },
+    "Col": {
+     "type": "object",
+     "properties": {
+      "header": {
+       "type": "string"
+      },
+      "values": {
+       "type": "array",
+       "items": {}
+      }
+     },
+     "required": [
+      "header",
+      "values"
+     ],
+     "additionalProperties": false,
+     "description": "A table column"
+    },
+    "Chart": {
+     "type": "object",
+     "properties": {
+      "labels": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "series": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/Series"
+       }
+      },
+      "format": {
+       "$ref": "#/$defs/Format"
+      },
+      "kind": {
+       "type": "string",
+       "const": "bar"
+      }
+     },
+     "required": [
+      "labels",
+      "series"
+     ],
+     "additionalProperties": false,
+     "description": "A chart"
+    },
+    "Series": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "values": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     },
+     "required": [
+      "name",
+      "values"
+     ],
+     "additionalProperties": false
+    },
+    "Format": {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "enum": [
+        "number",
+        "percent"
+       ]
+      },
+      "digits": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "kind"
+     ],
+     "additionalProperties": false
+    },
+    "Tag": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "meta": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "number"
+        },
+        "note": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "id"
+       ],
+       "additionalProperties": false
+      },
+      "scores": {
+       "type": "object",
+       "propertyNames": {
+        "type": "string"
+       },
+       "additionalProperties": {
+        "type": "number"
+       }
+      },
+      "count": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      },
+      "sizes": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "s",
+         "m"
+        ]
+       }
+      },
+      "extra": {},
+      "on": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "label"
+     ],
+     "additionalProperties": false,
+     "description": "A tag with data"
+    },
+    "Grad": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "from",
+      "to"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "functions": {
+    "Percent": {
+     "description": "A share as a percentage",
+     "params": {
+      "type": "object",
+      "properties": {
+       "part": {
+        "type": "number"
+       },
+       "total": {
+        "default": 100,
+        "type": "number"
+       }
+      },
+      "required": [
+       "part",
+       "total"
+      ],
+      "additionalProperties": false
+     },
+     "returns": {
+      "type": "string"
+     }
+    },
+    "Fail": {
+     "description": "",
+     "params": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+     },
+     "returns": {
+      "type": "string"
+     }
+    },
+    "Wrong": {
+     "description": "Returns the wrong type",
+     "params": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+     },
+     "returns": {
+      "type": "string"
+     }
+    },
+    "Label": {
+     "description": "A label",
+     "params": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "upper": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "actions": {
+    "Copy": {
+     "description": "Copy text to the clipboard",
+     "params": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "format": {
+        "default": "plain",
+        "type": "string",
+        "enum": [
+         "plain",
+         "rich"
+        ]
+       }
+      },
+      "required": [
+       "text",
+       "format"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "Track": {
+     "description": "",
+     "params": {
+      "type": "object",
+      "properties": {
+       "event": {
+        "type": "string"
+       },
+       "data": {}
+      },
+      "required": [
+       "event"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  }
+ },
+ "plain": {
+  "spec": {
+   "components": {
+    "List": {
+     "signature": "List(items: Note[], title?: string)",
+     "description": "A list of notes"
+    },
+    "Note": {
+     "signature": "Note(body: string, tone?: \"info\" | \"warn\")",
+     "description": "A note"
+    }
+   },
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "List": {
+      "$ref": "#/$defs/List"
+     },
+     "Note": {
+      "$ref": "#/$defs/Note"
+     }
+    },
+    "required": [
+     "List",
+     "Note"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+     "List": {
+      "type": "object",
+      "properties": {
+       "items": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Note"
+        }
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "items"
+      ],
+      "additionalProperties": false,
+      "description": "A list of notes"
+     },
+     "Note": {
+      "type": "object",
+      "properties": {
+       "body": {
+        "type": "string"
+       },
+       "tone": {
+        "type": "string",
+        "enum": [
+         "info",
+         "warn"
+        ]
+       }
+      },
+      "required": [
+       "body"
+      ],
+      "additionalProperties": false,
+      "description": "A note"
+     }
+    }
+   }
+  },
+  "schema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "List": {
+     "$ref": "#/$defs/List"
+    },
+    "Note": {
+     "$ref": "#/$defs/Note"
+    }
+   },
+   "required": [
+    "List",
+    "Note"
+   ],
+   "additionalProperties": false,
+   "$defs": {
+    "List": {
+     "type": "object",
+     "properties": {
+      "items": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/Note"
+       }
+      },
+      "title": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "items"
+     ],
+     "additionalProperties": false,
+     "description": "A list of notes"
+    },
+    "Note": {
+     "type": "object",
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "tone": {
+       "type": "string",
+       "enum": [
+        "info",
+        "warn"
+       ]
+      }
+     },
+     "required": [
+      "body"
+     ],
+     "additionalProperties": false,
+     "description": "A note"
+    }
+   }
+  }
+ },
+ "anyroot": {
+  "spec": {
+   "root": "R",
+   "components": {
+    "R": {
+     "signature": "R(v?: any, w?: any)",
+     "description": "Anything"
+    },
+    "Leaf": {
+     "signature": "Leaf(text?: any)",
+     "description": ""
+    }
+   },
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "R": {
+      "$ref": "#/$defs/R"
+     },
+     "Leaf": {
+      "$ref": "#/$defs/Leaf"
+     }
+    },
+    "required": [
+     "R",
+     "Leaf"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+     "R": {
+      "type": "object",
+      "properties": {
+       "v": {},
+       "w": {}
+      },
+      "additionalProperties": false,
+      "description": "Anything"
+     },
+     "Leaf": {
+      "type": "object",
+      "properties": {
+       "text": {}
+      },
+      "additionalProperties": false
+     }
+    }
+   }
+  },
+  "schema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "R": {
+     "$ref": "#/$defs/R"
+    },
+    "Leaf": {
+     "$ref": "#/$defs/Leaf"
+    }
+   },
+   "required": [
+    "R",
+    "Leaf"
+   ],
+   "additionalProperties": false,
+   "$defs": {
+    "R": {
+     "type": "object",
+     "properties": {
+      "v": {},
+      "w": {}
+     },
+     "additionalProperties": false,
+     "description": "Anything"
+    },
+    "Leaf": {
+     "type": "object",
+     "properties": {
+      "text": {}
+     },
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "actions": {
+  "spec": {
+   "root": "Bar",
+   "components": {
+    "Bar": {
+     "signature": "Bar(links: Link[], id?: string)",
+     "description": "A bar of links"
+    },
+    "Link": {
+     "signature": "Link(label: string, any?: ActionExpression, only?: @OpenUrl | @ToAssistant, go?: @Go)",
+     "description": "A link"
+    }
+   },
+   "actions": {
+    "Go": {
+     "signature": "Go(to: string)",
+     "description": "Navigate inside the app"
+    }
+   },
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "Bar": {
+      "$ref": "#/$defs/Bar"
+     },
+     "Link": {
+      "$ref": "#/$defs/Link"
+     }
+    },
+    "required": [
+     "Bar",
+     "Link"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+     "Bar": {
+      "type": "object",
+      "properties": {
+       "links": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Link"
+        }
+       },
+       "id": {
+        "default": "bar",
+        "type": "string"
+       }
+      },
+      "required": [
+       "links",
+       "id"
+      ],
+      "additionalProperties": false,
+      "description": "A bar of links"
+     },
+     "Link": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "any": {
+        "$ref": "#/$defs/ActionExpression"
+       },
+       "only": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/OpenUrl"
+         },
+         {
+          "$ref": "#/$defs/ToAssistant"
+         }
+        ]
+       },
+       "go": {
+        "$ref": "#/$defs/Go"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false,
+      "description": "A link"
+     },
+     "ActionExpression": {
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "const": "open_url"
+         },
+         "url": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "type",
+         "url"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "const": "continue_conversation"
+         },
+         "context": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "type"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string"
+         },
+         "params": {
+          "type": "object",
+          "propertyNames": {
+           "type": "string"
+          },
+          "additionalProperties": {}
+         }
+        },
+        "required": [
+         "type"
+        ],
+        "additionalProperties": false
+       }
+      ]
+     },
+     "OpenUrl": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "const": "open_url"
+       },
+       "url": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type",
+       "url"
+      ],
+      "additionalProperties": false
+     },
+     "ToAssistant": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "const": "continue_conversation"
+       },
+       "context": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "additionalProperties": false
+     },
+     "Go": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "const": "Go"
+       },
+       "params": {
+        "type": "object",
+        "properties": {
+         "to": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "to"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "type",
+       "params"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "actions": {
+     "Go": {
+      "description": "Navigate inside the app",
+      "params": {
+       "type": "object",
+       "properties": {
+        "to": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "to"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   },
+   "id": "actions-lib"
+  },
+  "schema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "Bar": {
+     "$ref": "#/$defs/Bar"
+    },
+    "Link": {
+     "$ref": "#/$defs/Link"
+    }
+   },
+   "required": [
+    "Bar",
+    "Link"
+   ],
+   "additionalProperties": false,
+   "$defs": {
+    "Bar": {
+     "type": "object",
+     "properties": {
+      "links": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/Link"
+       }
+      },
+      "id": {
+       "default": "bar",
+       "type": "string"
+      }
+     },
+     "required": [
+      "links",
+      "id"
+     ],
+     "additionalProperties": false,
+     "description": "A bar of links"
+    },
+    "Link": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "any": {
+       "$ref": "#/$defs/ActionExpression"
+      },
+      "only": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/OpenUrl"
+        },
+        {
+         "$ref": "#/$defs/ToAssistant"
+        }
+       ]
+      },
+      "go": {
+       "$ref": "#/$defs/Go"
+      }
+     },
+     "required": [
+      "label"
+     ],
+     "additionalProperties": false,
+     "description": "A link"
+    },
+    "ActionExpression": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string",
+         "const": "open_url"
+        },
+        "url": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "type",
+        "url"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string",
+         "const": "continue_conversation"
+        },
+        "context": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "type"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string"
+        },
+        "params": {
+         "type": "object",
+         "propertyNames": {
+          "type": "string"
+         },
+         "additionalProperties": {}
+        }
+       },
+       "required": [
+        "type"
+       ],
+       "additionalProperties": false
+      }
+     ]
+    },
+    "OpenUrl": {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "open_url"
+      },
+      "url": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "type",
+      "url"
+     ],
+     "additionalProperties": false
+    },
+    "ToAssistant": {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "continue_conversation"
+      },
+      "context": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "type"
+     ],
+     "additionalProperties": false
+    },
+    "Go": {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "const": "Go"
+      },
+      "params": {
+       "type": "object",
+       "properties": {
+        "to": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "to"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "type",
+      "params"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "actions": {
+    "Go": {
+     "description": "Navigate inside the app",
+     "params": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  }
+ },
+ "expr": {
+  "spec": {
+   "root": "R",
+   "components": {
+    "R": {
+     "signature": "R(v?: any, w?: any)",
+     "description": "Anything"
+    },
+    "Leaf": {
+     "signature": "Leaf(text?: any)",
+     "description": ""
+    }
+   },
+   "functions": {
+    "Percent": {
+     "signature": "Percent(part: number, total?: number) → string",
+     "description": "A share as a percentage"
+    },
+    "Fail": {
+     "signature": "Fail() → string",
+     "description": ""
+    },
+    "Wrong": {
+     "signature": "Wrong() → string",
+     "description": "Returns the wrong type"
+    },
+    "Label": {
+     "signature": "Label(name: string, upper?: boolean)",
+     "description": "A label"
+    }
+   },
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "R": {
+      "$ref": "#/$defs/R"
+     },
+     "Leaf": {
+      "$ref": "#/$defs/Leaf"
+     }
+    },
+    "required": [
+     "R",
+     "Leaf"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+     "R": {
+      "type": "object",
+      "properties": {
+       "v": {},
+       "w": {}
+      },
+      "additionalProperties": false,
+      "description": "Anything"
+     },
+     "Leaf": {
+      "type": "object",
+      "properties": {
+       "text": {}
+      },
+      "additionalProperties": false
+     }
+    },
+    "functions": {
+     "Percent": {
+      "description": "A share as a percentage",
+      "params": {
+       "type": "object",
+       "properties": {
+        "part": {
+         "type": "number"
+        },
+        "total": {
+         "default": 100,
+         "type": "number"
+        }
+       },
+       "required": [
+        "part",
+        "total"
+       ],
+       "additionalProperties": false
+      },
+      "returns": {
+       "type": "string"
+      }
+     },
+     "Fail": {
+      "description": "",
+      "params": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      },
+      "returns": {
+       "type": "string"
+      }
+     },
+     "Wrong": {
+      "description": "Returns the wrong type",
+      "params": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      },
+      "returns": {
+       "type": "string"
+      }
+     },
+     "Label": {
+      "description": "A label",
+      "params": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "upper": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "name"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   }
+  },
+  "schema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "R": {
+     "$ref": "#/$defs/R"
+    },
+    "Leaf": {
+     "$ref": "#/$defs/Leaf"
+    }
+   },
+   "required": [
+    "R",
+    "Leaf"
+   ],
+   "additionalProperties": false,
+   "$defs": {
+    "R": {
+     "type": "object",
+     "properties": {
+      "v": {},
+      "w": {}
+     },
+     "additionalProperties": false,
+     "description": "Anything"
+    },
+    "Leaf": {
+     "type": "object",
+     "properties": {
+      "text": {}
+     },
+     "additionalProperties": false
+    }
+   },
+   "functions": {
+    "Percent": {
+     "description": "A share as a percentage",
+     "params": {
+      "type": "object",
+      "properties": {
+       "part": {
+        "type": "number"
+       },
+       "total": {
+        "default": 100,
+        "type": "number"
+       }
+      },
+      "required": [
+       "part",
+       "total"
+      ],
+      "additionalProperties": false
+     },
+     "returns": {
+      "type": "string"
+     }
+    },
+    "Fail": {
+     "description": "",
+     "params": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+     },
+     "returns": {
+      "type": "string"
+     }
+    },
+    "Wrong": {
+     "description": "Returns the wrong type",
+     "params": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+     },
+     "returns": {
+      "type": "string"
+     }
+    },
+    "Label": {
+     "description": "A label",
+     "params": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "upper": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  }
+ }
+}
