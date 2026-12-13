@@ -98,13 +98,17 @@ impl CanvasScene {
         let narration_text = string(p, "narration").unwrap_or_default();
         let mut sounds = parse_sounds(p, "audio");
         let entrance = transition.map_or(0.0, |(_, seconds)| seconds);
-        // The host adds `voice` (a spoken narration file) and how long it runs.
-        let voice_seconds = num(p, "voiceSeconds");
-        if let Some(file) = string(p, "voice") {
+        // The host adds `voice` (a spoken narration file) and how long it runs; without a
+        // host, a recording of these words in the media folder is used.
+        let spoken_by = if p.contains_key("voice") { Some(p) } else { crate::three::recorded_narration(&narration_text) };
+        let voice_seconds = spoken_by.and_then(|voice| num(voice, "voiceSeconds"));
+        if let Some(file) = spoken_by.and_then(|voice| string(voice, "voice")) {
             sounds.push(Sound { file, start: entrance * 0.6, volume: 1.0, fade_in: 0.0, fade_out: 0.0, offset: 0.0, duck: None, voice: true, pan: 0.0, rate: 1.0, effects: voice_effects() });
         }
         let voice_start = entrance * 0.6;
-        let mut cues: Vec<Cue> = items(p, "voiceCues")
+        let mut cues: Vec<Cue> = spoken_by
+            .into_iter()
+            .flat_map(|voice| items(voice, "voiceCues"))
             .filter_map(|cue| {
                 let cue = cue.as_object()?;
                 let words = items(cue, "words")

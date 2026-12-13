@@ -1,0 +1,93 @@
+{
+ "What if a model could write a video, the way it writes an interface?": {
+  "voice": "a79a5179d4459d31.wav",
+  "voiceSeconds": 3.4743083900226757,
+  "voiceCues": [
+   {
+    "text": "What if a model could write a video, the way it writes an interface?",
+    "start": 0,
+    "end": 3.4743083900226757
+   }
+  ]
+ },
+ "OpenUI Lang is a language that models write to build interfaces. We taught it to make films.": {
+  "voice": "7762bb6c74c7ae3a.wav",
+  "voiceSeconds": 5.324875283446712,
+  "voiceCues": [
+   {
+    "text": "OpenUI Lang is a language that models write to build interfaces.",
+    "start": 0,
+    "end": 3.746485260770975
+   },
+   {
+    "text": "We taught it to make films.",
+    "start": 4.026485260770975,
+    "end": 5.324875283446712
+   }
+  ]
+ },
+ "This renderer reads OpenUI Lang in Rust. A parser, a streaming parser and an evaluator, with no browser.": {
+  "voice": "774006678fd7c7ab.wav",
+  "voiceSeconds": 6.675986394557823,
+  "voiceCues": [
+   {
+    "text": "This renderer reads OpenUI Lang in Rust.",
+    "start": 0,
+    "end": 2.33437641723356
+   },
+   {
+    "text": "A parser, a streaming parser and an evaluator, with no browser.",
+    "start": 2.61437641723356,
+    "end": 6.675986394557823
+   }
+  ]
+ },
+ "Eighty-six video components: type, diagrams, 3D, shaders, sound and captions.": {
+  "voice": "0c3390a8eb8007da.wav",
+  "voiceSeconds": 7.16641723356009,
+  "voiceCues": [
+   {
+    "text": "Eighty-six video components: type, diagrams, 3D, shaders, sound and captions.",
+    "start": 0,
+    "end": 7.16641723356009
+   }
+  ]
+ },
+ "And it streams. Each scene is drawn the moment its statement arrives.": {
+  "voice": "3225899f2a3c7316.wav",
+  "voiceSeconds": 3.8124716553287983,
+  "voiceCues": [
+   {
+    "text": "And it streams.",
+    "start": 0,
+    "end": 0.8797732426303855
+   },
+   {
+    "text": "Each scene is drawn the moment its statement arrives.",
+    "start": 1.1597732426303855,
+    "end": 3.8124716553287983
+   }
+  ]
+ },
+ "One program in. One film out. This film was rendered by it.": {
+  "voice": "d5c9d342905367a9.wav",
+  "voiceSeconds": 3.7800907029478457,
+  "voiceCues": [
+   {
+    "text": "One program in.",
+    "start": 0,
+    "end": 0.9214739229024943
+   },
+   {
+    "text": "One film out.",
+    "start": 1.2014739229024944,
+    "end": 2.014036281179138
+   },
+   {
+    "text": "This film was rendered by it.",
+    "start": 2.2940362811791384,
+    "end": 3.7800907029478457
+   }
+  ]
+ }
+}

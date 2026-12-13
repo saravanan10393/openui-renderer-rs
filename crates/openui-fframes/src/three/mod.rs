@@ -33,6 +33,20 @@ pub fn set_media_folder(folder: PathBuf) {
     let _ = MEDIA.set(folder);
 }
 
+/// A narration that is already recorded: what `narration.manifest` in the media folder holds
+/// for these words. The file maps a scene's narration to its voice file, the voice's
+/// length and the time of each sentence (`voice`, `voiceSeconds`, `voiceCues`: the props
+/// a host may also set on the scene itself), so that a script and its media folder are
+/// enough to play a film with its voice.
+pub(crate) fn recorded_narration(text: &str) -> Option<&'static Map<String, Value>> {
+    static RECORDED: OnceLock<Map<String, Value>> = OnceLock::new();
+    let recorded = RECORDED.get_or_init(|| {
+        let file = MEDIA.get().and_then(|folder| std::fs::read(folder.join("narration.manifest")).ok());
+        file.and_then(|bytes| serde_json::from_slice(&bytes).ok()).unwrap_or_default()
+    });
+    recorded.get(text)?.as_object()
+}
+
 fn media_file(name: &str) -> Option<Vec<u8>> {
     let name = std::path::Path::new(name).file_name()?;
     match std::fs::read(MEDIA.get()?.join(name)) {

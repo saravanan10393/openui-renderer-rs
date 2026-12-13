@@ -8,6 +8,29 @@ any component library and gives back an element tree. What draws the tree is a s
 crate. The one here draws video with [fframes](https://fframes.studio): scenes, type,
 diagrams, 3D, shaders, sound and captions, rendered to MP4 or played live.
 
+## Try it
+
+On a Mac with [Rust](https://rustup.rs) and ffmpeg (`brew install ffmpeg`):
+
+```sh
+git clone https://github.com/saravanan10393/openui-renderer-rs
+cd openui-renderer-rs
+cargo build --release      # a few minutes the first time
+
+# Streaming: a film drawn in a window while its script arrives, with sound
+./target/release/openui-fframes watch --replay examples/streaming-demo.openui --media examples/streaming-demo.media --cps 1000
+
+# The same script rendered to a file
+./target/release/openui-fframes render --script examples/streaming-demo.openui --media examples/streaming-demo.media -o film.mp4
+```
+
+The first command opens a window. Each scene builds up as its statements arrive, plays
+once with its narration and music the moment it is complete, and the whole film loops at
+the end. Close the window or press Ctrl-C to stop. More under
+[Watch it stream](#watch-it-stream).
+
+## What is here
+
 ```
 crates/openui-lang       The core. Component libraries, the system prompt, one-pass and
                          streaming parsers, evaluation of $variables and expressions,
@@ -66,13 +89,28 @@ the scripts with a model.
 The video is drawn while its script is still being written, with no browser and no Node:
 
 ```sh
-./target/release/openui-fframes watch --replay examples/streaming-demo.openui --cps 300   # a file, fed at a model's pace
+./target/release/openui-fframes watch --replay examples/streaming-demo.openui --media examples/streaming-demo.media --cps 1000   # a film, fed at a fast model's pace
 your-model | ./target/release/openui-fframes watch [--media <dir>] [--scale 0.5]         # OpenUI Lang on stdin, as it arrives
 ```
 
-A window opens and plays the newest scene in a loop while the text arrives: a scene appears
-when its statement is complete and gains a layer with every statement after it (the title
-bar counts statements and scenes); when the text ends the whole film plays from the start.
+A window opens and shows the film as it is written. The scene being written stands at
+rest and gains a layer with every statement (the title bar counts statements and scenes).
+The moment it is written to its end it plays once, from its first frame to its last, while
+the next one is already arriving; so the scenes play one after another, in the film's
+order, each as soon as it exists. When the text has ended and the last scene has played,
+the whole film plays from the start, in a loop.
+
+With `--media` what plays is heard: each scene's narration and music, mixed in the
+background before its turn, then the whole film's sound. Music is a sound file the script
+names with `Audio`; a recorded narration is found through `narration.manifest` in the
+media folder, which maps a scene's words to its voice file and timings.
+
+`--cps` is the replay's pace in characters a second: 300 by default, 1000 for a fast
+model, at which this film's scenes follow each other almost without a pause. The example
+is a 38-second film about this renderer, 219 statements long, written by a model one scene
+after another and rendered here; the same `--script` and `--media` after `render` write it
+as an MP4.
+
 A line that cannot be drawn leaves the last good picture on screen. `--dump <dir>` writes
 the picture after each change as a numbered PNG instead of opening a window.
 
